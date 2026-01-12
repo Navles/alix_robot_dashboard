@@ -1,36 +1,112 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Alix Web Application
+
+A modern Next.js application with sidebar navigation, API integration, and team-ready architecture.
+
+## Features
+
+- ✅ Sidebar navigation with 6 pages
+- ✅ Axios API client with interceptors
+- ✅ TypeScript for type safety
+- ✅ Reusable component architecture
+- ✅ Theme configuration
+- ✅ Environment configuration
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
+- Node.js 18+ 
+- npm or yarn
+
+### Installation
 
 ```bash
+# Install dependencies
+npm install
+
+# Create environment file
+# Copy the values below to .env.local
+NEXT_PUBLIC_API_BASE_URL=http://localhost:8080/api/v1
+NEXT_PUBLIC_API_TIMEOUT=30000
+NEXT_PUBLIC_APP_NAME=Alix
+NEXT_PUBLIC_APP_VERSION=1.0.0
+
+# Run development server
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) to view the application.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Project Structure
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```
+├── app/                    # Next.js pages
+├── components/             # Reusable components
+│   ├── layout/            # Layout components
+│   └── common/            # Common UI components
+├── lib/                   # Core utilities
+│   ├── api/              # API configuration
+│   ├── config/           # Environment config
+│   ├── constants/        # App constants
+│   └── theme/            # Theme configuration
+└── types/                # TypeScript types
+```
 
-## Learn More
+See [PROJECT_STRUCTURE.md](./PROJECT_STRUCTURE.md) for detailed documentation.
 
-To learn more about Next.js, take a look at the following resources:
+## Pages
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- **Dashboard** - Overview with stats
+- **Organizations** - Organization management
+- **Users** - User management
+- **Analytics** - Analytics and insights
+- **Reports** - Report generation
+- **Settings** - Application settings
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## API Integration
 
-## Deploy on Vercel
+The application uses Axios with interceptors for:
+- Automatic token injection
+- Error handling
+- Request/response logging
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```typescript
+import apiService from '@/lib/api/service';
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+// Example usage
+const data = await apiService.get('/organizations');
+```
+
+## Development
+
+### Adding a New Page
+1. Create page in `app/[page-name]/page.tsx`
+2. Add menu item to `lib/constants/index.ts`
+3. Use `DashboardLayout` wrapper
+
+### Creating Components
+1. Place in `components/common/` or `components/layout/`
+2. Use theme from `lib/theme/index.ts`
+3. Add types to `types/index.ts`
+
+## Build
+
+```bash
+# Build for production
+npm run build
+
+# Start production server
+npm start
+```
+
+## Team Collaboration
+
+This project is structured for 10+ developers:
+- Clear separation of concerns
+- Reusable components
+- Type-safe interfaces
+- Consistent theming
+- Comprehensive documentation
+
+## License
+
+Private - Alix Application
