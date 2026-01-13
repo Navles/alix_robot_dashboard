@@ -9,6 +9,12 @@ export const MENU_ITEMS: MenuItem[] = [
     icon: 'LayoutDashboard',
   },
   {
+    id: 'location',
+    label: 'Location',
+    href: '/location',
+    icon: 'MapPin',
+  },
+  {
     id: 'robots',
     label: 'Robots',
     href: '/robots',

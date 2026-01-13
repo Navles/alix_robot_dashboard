@@ -16,8 +16,10 @@ import {
   Wrench,
   ShieldCheck,
   ChevronLeft,
+  LogOut,
   LucideIcon,
 } from 'lucide-react';
+import { useRouter } from 'next/navigation';
 import { MENU_ITEMS } from '@/lib/constants';
 import { cn } from '@/lib/utils';
 import { theme } from '@/lib/theme';
@@ -45,6 +47,14 @@ interface SidebarProps {
 
 export default function Sidebar({ isOpen, onClose }: SidebarProps) {
   const pathname = usePathname();
+  const router = useRouter();
+
+  const handleLogout = () => {
+    if (window.confirm("Are you sure you want to logout?")) {
+      localStorage.removeItem("isLoggedIn");
+      router.push("/");
+    }
+  };
 
   return (
     <>
@@ -146,12 +156,20 @@ export default function Sidebar({ isOpen, onClose }: SidebarProps) {
 
         {/* Footer Section */}
         <div
-          className="border-t p-4"
+          className="border-t p-4 flex flex-col gap-4"
           style={{
             borderColor: theme.colors.sidebar.border,
           }}
         >
-          <div className="text-xs" style={{ color: theme.colors.sidebar.text }}>
+          <button
+            onClick={handleLogout}
+            className="flex items-center gap-3 px-3 py-2 rounded-lg transition-all duration-200 text-white/70 hover:text-white hover:bg-white/10 w-full group"
+          >
+            <LogOut className="w-4 h-4 opacity-80 group-hover:opacity-100 transition-opacity" />
+            <span className="text-[13px] font-medium">Logout</span>
+          </button>
+
+          <div className="text-xs px-3" style={{ color: theme.colors.sidebar.text }}>
             <p className="font-medium">Version 1.0.0</p>
             <p className="opacity-70 mt-1">© 2026 Alix</p>
           </div>
