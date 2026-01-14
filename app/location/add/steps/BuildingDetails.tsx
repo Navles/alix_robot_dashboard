@@ -10,13 +10,13 @@ import { Select } from "@/components/common/Select";
 import { useRouter } from "next/navigation";
 
 const FemaleIcon = ({ className }: { className?: string }) => (
-  <svg 
-    viewBox="0 0 24 24" 
-    fill="none" 
-    stroke="currentColor" 
-    strokeWidth="2" 
-    strokeLinecap="round" 
-    strokeLinejoin="round" 
+  <svg
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
     className={className}
   >
     <circle cx="12" cy="4" r="3" />
@@ -29,9 +29,9 @@ const FemaleIcon = ({ className }: { className?: string }) => (
 const Tooltip = ({ children, text }: { children: React.ReactNode; text: string }) => {
   const [show, setShow] = useState(false);
   return (
-    <div 
-      className="relative flex flex-col items-center group isolate" 
-      onMouseEnter={() => setShow(true)} 
+    <div
+      className="relative flex flex-col items-center group isolate"
+      onMouseEnter={() => setShow(true)}
       onMouseLeave={() => setShow(false)}
     >
       {children}
@@ -222,12 +222,12 @@ export default function BuildingDetails() {
 
           <div className="grid grid-cols-1 gap-4">
             {formData.floors.map((floor) => (
-              <div 
-                key={floor.id} 
+              <div
+                key={floor.id}
                 className={cn(
                   "group transition-all duration-300 rounded-2xl overflow-hidden border",
-                  expandedFloor === floor.id 
-                    ? "bg-white border-blue-500 shadow-lg shadow-blue-500/5" 
+                  expandedFloor === floor.id
+                    ? "bg-white border-blue-500 shadow-lg shadow-blue-500/5"
                     : "bg-slate-50 border-slate-100 hover:border-blue-200 hover:bg-white"
                 )}
               >
@@ -310,7 +310,7 @@ export default function BuildingDetails() {
       </div>
 
       <div className="flex flex-col-reverse md:flex-row justify-between items-center gap-4 pt-6 border-t border-slate-100">
-        <button 
+        <button
           onClick={prevStep}
           className="text-slate-400 font-bold hover:text-slate-600 transition-colors uppercase tracking-widest text-xs flex items-center gap-2"
         >
@@ -323,7 +323,7 @@ export default function BuildingDetails() {
             disabled={isLoading}
             className="w-full md:w-auto flex items-center justify-center gap-3 bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-xl font-bold uppercase tracking-widest text-xs shadow-lg shadow-blue-500/20 transition-all active:scale-[0.98] disabled:opacity-50"
           >
-            {isLoading ? "Synchronizing..." : "Continue"}
+            {isLoading ? "Saving..." : "Save and Continue"}
             {!isLoading && <ArrowRight className="w-4 h-4 animate-pulse" />}
           </button>
         </div>
@@ -348,8 +348,8 @@ function WashroomCard({ washroom, onUpdateType, onRemove, onAddFixture, onRemove
                   onClick={() => onUpdateType(t)}
                   className={cn(
                     "w-10 h-10 rounded-xl flex items-center justify-center transition-all duration-200 border",
-                    isActive 
-                      ? "bg-blue-600 border-blue-600 text-white shadow-md shadow-blue-500/10" 
+                    isActive
+                      ? "bg-blue-600 border-blue-600 text-white shadow-md shadow-blue-500/10"
                       : "bg-slate-50 border-slate-100 text-slate-400 hover:border-blue-200 hover:text-blue-500"
                   )}
                   aria-label={`${t} Washroom`}
@@ -368,7 +368,7 @@ function WashroomCard({ washroom, onUpdateType, onRemove, onAddFixture, onRemove
       <div className="space-y-4">
         <div className="flex items-center justify-between px-1">
           <span className="text-[9px] font-black text-slate-400 uppercase tracking-[0.2em]">Assets</span>
-          <button 
+          <button
             onClick={() => setShowAddFixture(!showAddFixture)}
             className="text-[9px] font-black text-blue-600 uppercase tracking-[0.2em] hover:opacity-70"
           >
@@ -378,23 +378,23 @@ function WashroomCard({ washroom, onUpdateType, onRemove, onAddFixture, onRemove
 
         {showAddFixture && (
           <div className="bg-slate-50 rounded-xl p-4 space-y-3 animate-in zoom-in-95 duration-200">
-             <FixtureAdder onAdd={(t: string, c: number) => { onAddFixture(t, c); setShowAddFixture(false); }} />
+            <FixtureAdder onAdd={(t: string, c: number) => { onAddFixture(t, c); setShowAddFixture(false); }} />
           </div>
         )}
 
         <div className="space-y-2">
           {washroom.fixtures.length === 0 ? (
             <div className="flex flex-col items-center justify-center py-4 opacity-20 grayscale">
-               <Utensils className="w-8 h-8 mb-1" />
-               <span className="text-[8px] font-black uppercase tracking-widest">Empty</span>
+              <Utensils className="w-8 h-8 mb-1" />
+              <span className="text-[8px] font-black uppercase tracking-widest">Empty</span>
             </div>
           ) : (
             washroom.fixtures.map((f: any) => {
-              const AssetIcon = f.type === "Washbasins" ? Droplets : 
-                                f.type === "Toilets" ? Bath : 
-                                f.type === "Urinals" ? Waves : 
-                                f.type === "Showers" ? ShowerHead :
-                                Utensils;
+              const AssetIcon = f.type === "Washbasins" ? Droplets :
+                f.type === "Toilets" ? Bath :
+                  f.type === "Urinals" ? Waves :
+                    f.type === "Showers" ? ShowerHead :
+                      Utensils;
               return (
                 <div key={f.id} className="flex items-center justify-between p-3 rounded-xl bg-slate-50/50 border border-slate-100 group/item transition-all hover:bg-white hover:border-blue-100">
                   <div className="flex items-center gap-2">
@@ -442,10 +442,10 @@ function FixtureAdder({ onAdd }: any) {
         </div>
         <div className="space-y-1.5">
           <label className="text-[8px] font-black text-slate-500 uppercase tracking-widest ml-1">Qty</label>
-          <Input 
-            type="number" 
-            placeholder="0" 
-            value={count} 
+          <Input
+            type="number"
+            placeholder="0"
+            value={count}
             onChange={(e) => setCount(e.target.value)}
             className="h-10 text-xs font-bold bg-white border-slate-200"
           />

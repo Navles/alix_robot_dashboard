@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import Link from 'next/link';
+import Link from "next/link";
 import DashboardLayout from "@/components/layout/DashboardLayout";
 import { Table } from "@/components/common/Table";
 import { Badge } from "@/components/common/Badge";
@@ -9,6 +9,7 @@ import Dialog from "@/components/common/Dialog";
 import { Input } from "@/components/common/Input";
 import { Plus, Edit2, Trash2, MapPin, User, Phone, Mail } from "lucide-react";
 import { MRT_ColumnDef } from "material-react-table";
+import { Select } from "@/components/common/Select";
 
 interface LocationData {
   id: string;
@@ -61,6 +62,7 @@ const MOCK_LOCATIONS: LocationData[] = [
 
 export default function LocationPage() {
   const [isAddModalOpen, setIsAddModalOpen] = React.useState(false);
+  const [organizationId, setOrganizationId] = React.useState<string>("");
   const [data] = React.useState<LocationData[]>(MOCK_LOCATIONS);
 
   const columns: MRT_ColumnDef<LocationData>[] = [
@@ -68,7 +70,9 @@ export default function LocationPage() {
       accessorKey: "name",
       header: "Location Name",
       size: 200,
-      Cell: ({ cell }) => <span className="font-medium">{cell.getValue() as string}</span>,
+      Cell: ({ cell }) => (
+        <span className="font-medium">{cell.getValue() as string}</span>
+      ),
     },
     {
       accessorKey: "address",
@@ -98,11 +102,13 @@ export default function LocationPage() {
       id: "actions",
       header: "Actions",
       size: 100,
-      Cell: () => (
+      Cell: ({ row }) => (
         <div className="flex items-center gap-2">
-          <button className="p-1.5 text-blue-600 hover:bg-blue-50 rounded-md transition-colors">
-            <Edit2 className="h-4 w-4" />
-          </button>
+          <Link href={`/location/add?id=${row.original.id}`}>
+            <button className="p-1.5 text-blue-600 hover:bg-blue-50 rounded-md transition-colors">
+              <Edit2 className="h-4 w-4" />
+            </button>
+          </Link>
           <button className="p-1.5 text-rose-600 hover:bg-rose-50 rounded-md transition-colors">
             <Trash2 className="h-4 w-4" />
           </button>
@@ -127,20 +133,36 @@ export default function LocationPage() {
             </p>
           </div>
         </div>
-        <Link
-          href="/location/add"
-          className="flex items-center justify-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg text-sm font-medium hover:bg-blue-700 transition-colors shadow-sm w-full sm:w-auto"
-        >
-          <Plus className="h-4 w-4" />
-          New Location
-        </Link>
+        <div className="flex flex-col sm:flex-row gap-4 sm:items-end w-full sm:w-auto">
+          <div className="space-y-2 w-full sm:w-64">
+            <Select
+              name="organizationId"
+              value={organizationId}
+              onChange={(e) => setOrganizationId(e.target.value)}
+              options={[
+                { label: "All Organization", value: "all" },
+                { label: "Alai Technologies", value: "alai" },
+              ]}
+            />
+          </div>
+
+          <Link
+            href="/location/add"
+            className="flex items-center justify-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg text-sm font-medium hover:bg-blue-700 transition-colors shadow-sm w-full sm:w-auto h-10 whitespace-nowrap"
+          >
+            <Plus className="h-4 w-4" />
+            New Location
+          </Link>
+        </div>
       </div>
 
       <Table
         data={data}
         columns={columns}
         renderTopToolbarCustomActions={() => (
-          <h3 className="text-lg font-medium text-slate-700 p-2">Location List</h3>
+          <h3 className="text-lg font-medium text-slate-700 p-2">
+            Location List
+          </h3>
         )}
       />
 
@@ -168,23 +190,45 @@ export default function LocationPage() {
       >
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div className="space-y-1">
-            <label className="text-sm font-medium text-slate-700">Location Name *</label>
-            <Input placeholder="Enter location name" icon={<MapPin className="h-4 w-4" />} />
+            <label className="text-sm font-medium text-slate-700">
+              Location Name *
+            </label>
+            <Input
+              placeholder="Enter location name"
+              icon={<MapPin className="h-4 w-4" />}
+            />
           </div>
           <div className="space-y-1">
-            <label className="text-sm font-medium text-slate-700">Contact Person *</label>
-            <Input placeholder="Enter contact name" icon={<User className="h-4 w-4" />} />
+            <label className="text-sm font-medium text-slate-700">
+              Contact Person *
+            </label>
+            <Input
+              placeholder="Enter contact name"
+              icon={<User className="h-4 w-4" />}
+            />
           </div>
           <div className="space-y-1">
-            <label className="text-sm font-medium text-slate-700">Email Address</label>
-            <Input placeholder="contact@example.com" icon={<Mail className="h-4 w-4" />} />
+            <label className="text-sm font-medium text-slate-700">
+              Email Address
+            </label>
+            <Input
+              placeholder="contact@example.com"
+              icon={<Mail className="h-4 w-4" />}
+            />
           </div>
           <div className="space-y-1">
-            <label className="text-sm font-medium text-slate-700">Phone Number</label>
-            <Input placeholder="+91 00000 00000" icon={<Phone className="h-4 w-4" />} />
+            <label className="text-sm font-medium text-slate-700">
+              Phone Number
+            </label>
+            <Input
+              placeholder="+91 00000 00000"
+              icon={<Phone className="h-4 w-4" />}
+            />
           </div>
           <div className="space-y-1 sm:col-span-2">
-            <label className="text-sm font-medium text-slate-700">Full Address *</label>
+            <label className="text-sm font-medium text-slate-700">
+              Full Address *
+            </label>
             <textarea
               className="flex min-h-[80px] w-full rounded-md border border-slate-200 bg-white px-3 py-2 text-sm placeholder:text-slate-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
               placeholder="Enter full location address"

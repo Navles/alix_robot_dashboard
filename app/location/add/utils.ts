@@ -13,9 +13,11 @@ export const locationService = {
   },
 
   // Save Step 3: Files & Media
-  saveFiles: async (locationCode: string, files: File[]) => {
+  saveFiles: async (locationCode: string, files3d: File[], files2d: File[], filesChecklist: File[]) => {
     const formData = new FormData();
-    files.forEach((file) => formData.append('files', file));
+    files3d.forEach((file) => formData.append('files3d', file));
+    files2d.forEach((file) => formData.append('files2d', file));
+    filesChecklist.forEach((file) => formData.append('filesChecklist', file));
     return apiService.post(`/location/${locationCode}/media`, formData);
   },
 

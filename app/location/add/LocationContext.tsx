@@ -8,20 +8,79 @@ const initialFormData: LocationFormData = {
   locationName: '',
   contactName: '',
   contactNo: '',
+  email: '',
+  status: 'active',
   emergencyContactName: '',
   emergencyContactNumber: '',
   address: '',
+  state: '',
+  country: '',
+  zipCode: '',
   floors: [],
   hasElevator: false,
-  files: [],
+  files3d: [],
+  files2d: [],
+  filesChecklist: [],
 };
 
 const LocationContext = createContext<LocationContextType | undefined>(undefined);
+
+import { useSearchParams } from 'next/navigation';
+import { useEffect } from 'react';
 
 export function LocationProvider({ children }: { children: ReactNode }) {
   const [currentStep, setCurrentStep] = useState<Step>(1);
   const [formData, setFormData] = useState<LocationFormData>(initialFormData);
   const [isLoading, setIsLoading] = useState(false);
+  const searchParams = useSearchParams();
+  const locationId = searchParams.get('id');
+
+  useEffect(() => {
+    if (locationId) {
+      // Simulate fetching data
+      setIsLoading(true);
+      // In a real app, this would be an API call: locationService.getById(locationId)
+      // For now, we'll populate with mock data that matches the table + extra fields for other steps
+      setTimeout(() => {
+        setFormData({
+          organizationId: 'alai',
+          locationName: 'Downtown Tech Park', // Matches LOC001 from table
+          contactName: 'Rahul Sharma',
+          contactNo: '9876543210',
+          email: 'rahul.s@techpark.com',
+          status: 'active',
+          emergencyContactName: 'Amit Verma',
+          emergencyContactNumber: '9988776655',
+          address: '123 Innovation Drive, Sector 5\nBangalore',
+          state: 'Karnataka',
+          country: 'India',
+          zipCode: '560100',
+          floors: [
+            {
+              floorNumber: 1,
+              washrooms: [
+                {
+                  id: 'w1',
+                  name: 'Ground Floor Restroom',
+                  gender: 'male',
+                  fixtures: [
+                    { id: 'f1', type: 'faucet', status: 'active' },
+                    { id: 'f2', type: 'soap_dispenser', status: 'low_battery' }
+                  ]
+                }
+              ]
+            }
+          ],
+          hasElevator: true,
+          files3d: [], // File objects can't be easily mocked/transferred, usually these would be URLs in real data
+          files2d: [],
+          filesChecklist: [],
+          locationCode: locationId
+        });
+        setIsLoading(false);
+      }, 500);
+    }
+  }, [locationId]);
 
   const setStep = (step: Step) => setCurrentStep(step);
 
