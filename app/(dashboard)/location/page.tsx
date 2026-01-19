@@ -9,6 +9,7 @@ import Dialog from "@/components/common/Dialog";
 import { Input } from "@/components/common/Input";
 import { Plus, Edit2, Trash2, MapPin, User, Phone, Mail } from "lucide-react";
 import { MRT_ColumnDef } from "material-react-table";
+import { Select } from "@/components/common/Select";
 
 interface LocationData {
   id: string;
@@ -61,6 +62,7 @@ const MOCK_LOCATIONS: LocationData[] = [
 
 export default function LocationPage() {
   const [isAddModalOpen, setIsAddModalOpen] = React.useState(false);
+  const [organizationId, setOrganizationId] = React.useState<string>("");
   const [data] = React.useState<LocationData[]>(MOCK_LOCATIONS);
 
   const columns: MRT_ColumnDef<LocationData>[] = [
@@ -100,11 +102,13 @@ export default function LocationPage() {
       id: "actions",
       header: "Actions",
       size: 100,
-      Cell: () => (
+      Cell: ({ row }) => (
         <div className="flex items-center gap-2">
-          <button className="p-1.5 text-blue-600 hover:bg-blue-50 rounded-md transition-colors">
-            <Edit2 className="h-4 w-4" />
-          </button>
+          <Link href={`/location/add?id=${row.original.id}`}>
+            <button className="p-1.5 text-blue-600 hover:bg-blue-50 rounded-md transition-colors">
+              <Edit2 className="h-4 w-4" />
+            </button>
+          </Link>
           <button className="p-1.5 text-rose-600 hover:bg-rose-50 rounded-md transition-colors">
             <Trash2 className="h-4 w-4" />
           </button>
@@ -129,13 +133,27 @@ export default function LocationPage() {
             </p>
           </div>
         </div>
-        <Link
-          href="/location/add"
-          className="flex items-center justify-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg text-sm font-medium hover:bg-blue-700 transition-colors shadow-sm w-full sm:w-auto"
-        >
-          <Plus className="h-4 w-4" />
-          New Location
-        </Link>
+        <div className="flex flex-col sm:flex-row gap-4 sm:items-end w-full sm:w-auto">
+          <div className="space-y-2 w-full sm:w-64">
+            <Select
+              name="organizationId"
+              value={organizationId}
+              onChange={(e) => setOrganizationId(e.target.value)}
+              options={[
+                { label: "All Organization", value: "all" },
+                { label: "Alai Technologies", value: "alai" },
+              ]}
+            />
+          </div>
+
+          <Link
+            href="/location/add"
+            className="flex items-center justify-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg text-sm font-medium hover:bg-blue-700 transition-colors shadow-sm w-full sm:w-auto h-10 whitespace-nowrap"
+          >
+            <Plus className="h-4 w-4" />
+            New Location
+          </Link>
+        </div>
       </div>
 
       <Table

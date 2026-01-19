@@ -179,6 +179,7 @@ export default function Sidebar({ isOpen, onClose }: SidebarProps) {
                     onMouseLeave={(e) => {
                       if (!isActive) {
                         e.currentTarget.style.backgroundColor = "transparent";
+                        e.currentTarget.style.backgroundColor = "transparent";
                         e.currentTarget.style.color = theme.colors.sidebar.text;
                       }
                     }}

@@ -24,16 +24,23 @@ export interface LocationFormData {
   locationName: string;
   contactName: string;
   contactNo: string;
+  email: string;
+  status: 'active' | 'pending';
   emergencyContactName: string;
   emergencyContactNumber: string;
   address: string;
+  state: string;
+  country: string;
+  zipCode: string;
 
   // Step 2: Building Details
   floors: FloorConfig[];
   hasElevator: boolean;
 
   // Step 3: Files & Media
-  files: File[];
+  files3d: File[];
+  files2d: File[];
+  filesChecklist: File[];
   
   // Internal State
   locationCode?: string;
