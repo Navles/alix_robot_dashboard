@@ -159,6 +159,7 @@ export default function LocationPage() {
       <Table
         data={data}
         columns={columns}
+        emptyMessage="No locations found. Click 'Add Location' to get started."
         renderTopToolbarCustomActions={() => (
           <h3 className="text-lg font-medium text-slate-700 p-2">
             Location List
@@ -166,7 +167,7 @@ export default function LocationPage() {
         )}
       />
 
-      <Dialog
+      {/* <Dialog
         isOpen={isAddModalOpen}
         onClose={() => setIsAddModalOpen(false)}
         title="Add New Location"
@@ -235,7 +236,7 @@ export default function LocationPage() {
             />
           </div>
         </div>
-      </Dialog>
+      </Dialog> */}
     </DashboardLayout>
   );
 }

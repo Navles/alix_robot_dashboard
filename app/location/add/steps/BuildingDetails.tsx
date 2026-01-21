@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from "react";
 import { useLocation } from "../LocationContext";
 import { Input } from "@/components/common/Input";
-import { Plus, Trash2, ChevronDown, ChevronUp, Layers, Settings2, ArrowRight, ArrowLeft, MapPin, User, Users, Accessibility, Baby, Droplets, Utensils, Zap, Bath, Waves, ShowerHead } from "lucide-react";
+import { Plus, Trash2, ChevronDown, ChevronUp, Layers, Settings2, ArrowRight, ArrowLeft, MapPin, User, Users, Accessibility, Baby, Droplets, Zap, Bath, Waves, ShowerHead, Building2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Washroom } from "../types";
 import { Select } from "@/components/common/Select";
@@ -385,7 +385,7 @@ function WashroomCard({ washroom, onUpdateType, onRemove, onAddFixture, onRemove
         <div className="space-y-2">
           {washroom.fixtures.length === 0 ? (
             <div className="flex flex-col items-center justify-center py-4 opacity-20 grayscale">
-              <Utensils className="w-8 h-8 mb-1" />
+              <Building2 className="w-8 h-8 mb-1" />
               <span className="text-[8px] font-black uppercase tracking-widest">Empty</span>
             </div>
           ) : (
@@ -394,7 +394,7 @@ function WashroomCard({ washroom, onUpdateType, onRemove, onAddFixture, onRemove
                 f.type === "Toilets" ? Bath :
                   f.type === "Urinals" ? Waves :
                     f.type === "Showers" ? ShowerHead :
-                      Utensils;
+                      Building2;
               return (
                 <div key={f.id} className="flex items-center justify-between p-3 rounded-xl bg-slate-50/50 border border-slate-100 group/item transition-all hover:bg-white hover:border-blue-100">
                   <div className="flex items-center gap-2">

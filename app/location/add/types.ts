@@ -3,13 +3,16 @@ export type Step = 1 | 2 | 3 | 4;
 export interface WashroomFixture {
   id: string;
   type: string;
-  count: number;
+  count?: number;
+  status?: string;
 }
 
 export interface Washroom {
   id: string;
   type: 'Male' | 'Female' | 'Unisex' | 'Disabled';
   fixtures: WashroomFixture[];
+  name: string;
+
 }
 
 export interface FloorConfig {
@@ -31,7 +34,9 @@ export interface LocationFormData {
   address: string;
   state: string;
   country: string;
+  countryCode: string; // Added countryCode
   zipCode: string;
+  emergencyCountryCode: string; // Added emergencyCountryCode
 
   // Step 2: Building Details
   floors: FloorConfig[];
@@ -41,7 +46,7 @@ export interface LocationFormData {
   files3d: File[];
   files2d: File[];
   filesChecklist: File[];
-  
+
   // Internal State
   locationCode?: string;
 }

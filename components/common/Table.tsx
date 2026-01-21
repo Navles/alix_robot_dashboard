@@ -151,18 +151,23 @@ interface TableProps<T extends MRT_RowData> extends Partial<MRT_TableOptions<T>>
   data: T[];
   columns: MRT_ColumnDef<T>[];
   renderTopToolbarCustomActions?: ({ table }: { table: MRT_TableInstance<T> }) => ReactNode;
+  emptyMessage?: string;
 }
 
 export function Table<T extends MRT_RowData>({
   data,
   columns,
   renderTopToolbarCustomActions,
+  emptyMessage,
   ...rest
 }: TableProps<T>) {
   const table = useMaterialReactTable({
     columns,
     data,
     renderTopToolbarCustomActions,
+    localization: {
+      noRecordsToDisplay: emptyMessage || "No records to display",
+    },
     enableColumnFilterModes: false,
     enableColumnOrdering: false,
     enableGlobalFilter: false,

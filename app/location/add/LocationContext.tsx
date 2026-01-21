@@ -11,10 +11,12 @@ const initialFormData: LocationFormData = {
   email: '',
   status: 'active',
   emergencyContactName: '',
+  emergencyCountryCode: '91',
   emergencyContactNumber: '',
   address: '',
   state: '',
-  country: '',
+  country: 'IN',
+  countryCode: '91',
   zipCode: '',
   floors: [],
   hasElevator: false,
@@ -64,8 +66,8 @@ export function LocationProvider({ children }: { children: ReactNode }) {
                   name: 'Ground Floor Restroom',
                   gender: 'male',
                   fixtures: [
-                    { id: 'f1', type: 'faucet', status: 'active' },
-                    { id: 'f2', type: 'soap_dispenser', status: 'low_battery' }
+                    { id: 'f1', type: 'Toilets', status: 'active', count: 2 },
+                    { id: 'f2', type: 'Washbasins', status: 'low_battery', count: 2 }
                   ]
                 }
               ]

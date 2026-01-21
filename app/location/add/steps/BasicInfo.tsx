@@ -1,55 +1,96 @@
 "use client";
 
-import React, { useState } from 'react';
-import { useLocation } from '../LocationContext';
-import { Input } from '@/components/common/Input';
-import { Select } from '@/components/common/Select';
-import { Building2, User, Phone, MapPin, ArrowRight, Mail, Activity } from 'lucide-react';
-import { locationService } from '../utils';
-import { validateBasicInfo } from '../validation';
-import { useRouter } from 'next/navigation';
+import React, { useState } from "react";
+import { useLocation } from "../LocationContext";
+import { Input } from "@/components/common/Input";
+import { Select } from "@/components/common/Select";
+import {
+  Building2,
+  User,
+  Phone,
+  MapPin,
+  ArrowRight,
+  Mail,
+  Globe,
+  Search,
+} from "lucide-react";
+import { locationService } from "../utils";
+import { validateBasicInfo } from "../validation";
+import { useRouter, useSearchParams } from "next/navigation";
+import { Country, State, ICountry } from "country-state-city";
+import { Autocomplete, TextField, Box } from "@mui/material";
+
+// Helper to convert ISO code to flag emoji
+const getFlagEmoji = (isoCode: string) => {
+  return isoCode
+    .toUpperCase()
+    .split("")
+    .map((char) => String.fromCodePoint(127397 + char.charCodeAt(0)))
+    .join("");
+};
 
 export default function BasicInfo() {
-  const { formData, updateFormData, nextStep, setIsLoading, isLoading } = useLocation();
+  const { formData, updateFormData, nextStep, setIsLoading, isLoading } =
+    useLocation();
   const [errors, setErrors] = useState<Record<string, string>>({});
   const router = useRouter();
 
+  // Get all countries
+  const countries = Country.getAllCountries();
+
+  // Get states based on selected country
+  const states = formData.country
+    ? State.getStatesOfCountry(formData.country)
+    : [];
+
+  const searchParams = useSearchParams();
+  const isEditMode = !!searchParams.get("id");
+
   const handleFieldChange = (field: keyof typeof formData, value: any) => {
-    // Clear error for this specific field if it exists
-    if (errors[field]) {
-      setErrors(prev => {
-        const newErrors = { ...prev };
-        delete newErrors[field];
-        return newErrors;
-      });
+    const updatedData = { ...formData, [field]: value };
+
+    // Reset state and update country code when country changes
+    if (field === "country") {
+      const countryData = countries.find((c) => c.isoCode === value);
+      updatedData.state = "";
+      updatedData.countryCode = countryData?.phonecode || "";
     }
-    updateFormData({ [field]: value });
+
+    updateFormData(updatedData);
+
+    // Real-time validation for the specific field
+    const newErrors = validateBasicInfo(updatedData);
+    setErrors((prev) => {
+      const updatedErrors = { ...prev };
+      if (newErrors[field]) {
+        updatedErrors[field] = newErrors[field];
+      } else {
+        delete updatedErrors[field];
+      }
+      return updatedErrors;
+    });
   };
 
   const handleNumericInput = (field: keyof typeof formData, value: string) => {
     // Only allow numbers
-    const numericValue = value.replace(/\D/g, '');
+    const numericValue = value.replace(/\D/g, "");
     handleFieldChange(field, numericValue);
   };
 
-  const validate = () => {
-    const newErrors = validateBasicInfo(formData);
-    setErrors(newErrors);
-    return Object.keys(newErrors).length === 0;
-  };
+  const isFormValid = Object.keys(validateBasicInfo(formData)).length === 0;
 
   const handleNext = async () => {
-    if (validate()) {
+    if (isFormValid) {
       setIsLoading(true);
       try {
         // Simulation / API Call
-        console.log('Saving Basic Info:', formData);
+        console.log("Saving Basic Info:", formData);
 
         // Mock delay
-        await new Promise(resolve => setTimeout(resolve, 800));
+        await new Promise((resolve) => setTimeout(resolve, 800));
         nextStep();
       } catch (error) {
-        console.error('Failed to save basic info', error);
+        console.error("Failed to save basic info", error);
       } finally {
         setIsLoading(false);
       }
@@ -60,33 +101,48 @@ export default function BasicInfo() {
     <div className="space-y-10">
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
         <div className="space-y-2">
-          <label className="text-sm font-bold text-slate-700 uppercase tracking-wider ml-1">Organization</label>
+          <label className="text-sm font-bold text-slate-700 uppercase tracking-wider ml-1">
+            Organization *
+          </label>
           <Select
             name="organizationId"
             value={formData.organizationId}
-            onChange={(e) => handleFieldChange("organizationId", e.target.value)}
+            onChange={(e) =>
+              handleFieldChange("organizationId", e.target.value)
+            }
             options={[
-              { label: 'All Organization', value: 'all' },
-              { label: 'Alai Technologies', value: 'alai' },
+              { label: "All Organization", value: "all" },
+              { label: "Alai Technologies", value: "alai" },
             ]}
           />
         </div>
 
-        <div className="space-y-2">
-          <label className="text-sm font-bold text-slate-700 uppercase tracking-wider ml-1">Status</label>
-          <Select
-            name="status"
-            value={formData.status}
-            onChange={(e) => handleFieldChange("status", e.target.value as 'active' | 'pending')}
-            options={[
-              { label: 'Active', value: 'active' },
-              { label: 'Pending', value: 'pending' },
-            ]}
-          />
-        </div>
+        {isEditMode && (
+          <div className="space-y-2">
+            <label className="text-sm font-bold text-slate-700 uppercase tracking-wider ml-1">
+              Status *
+            </label>
+            <Select
+              name="status"
+              value={formData.status}
+              onChange={(e) =>
+                handleFieldChange(
+                  "status",
+                  e.target.value as "active" | "pending",
+                )
+              }
+              options={[
+                { label: "Active", value: "active" },
+                { label: "Pending", value: "pending" },
+              ]}
+            />
+          </div>
+        )}
 
         <div className="space-y-2">
-          <label className="text-sm font-bold text-slate-700 uppercase tracking-wider ml-1">Location Name</label>
+          <label className="text-sm font-bold text-slate-700 uppercase tracking-wider ml-1">
+            Location Name *
+          </label>
           <Input
             placeholder="e.g. Chennai Headquarters"
             icon={<Building2 className="w-5 h-5 text-blue-500" />}
@@ -94,11 +150,17 @@ export default function BasicInfo() {
             onChange={(e) => handleFieldChange("locationName", e.target.value)}
             error={!!errors.locationName}
           />
-          {errors.locationName && <span className="text-xs text-red-500 ml-1">{errors.locationName}</span>}
+          {errors.locationName && (
+            <span className="text-xs text-red-500 ml-1">
+              {errors.locationName}
+            </span>
+          )}
         </div>
 
         <div className="space-y-2">
-          <label className="text-sm font-bold text-slate-700 uppercase tracking-wider ml-1">Email *</label>
+          <label className="text-sm font-bold text-slate-700 uppercase tracking-wider ml-1">
+            Email *
+          </label>
           <Input
             placeholder="e.g. contact@example.com"
             icon={<Mail className="w-5 h-5 text-blue-500" />}
@@ -106,11 +168,15 @@ export default function BasicInfo() {
             onChange={(e) => handleFieldChange("email", e.target.value)}
             error={!!errors.email}
           />
-          {errors.email && <span className="text-xs text-red-500 ml-1">{errors.email}</span>}
+          {errors.email && (
+            <span className="text-xs text-red-500 ml-1">{errors.email}</span>
+          )}
         </div>
 
         <div className="space-y-2">
-          <label className="text-sm font-bold text-slate-700 uppercase tracking-wider ml-1">Contact Name *</label>
+          <label className="text-sm font-bold text-slate-700 uppercase tracking-wider ml-1">
+            Contact Name *
+          </label>
           <Input
             placeholder="e.g. John Doe"
             icon={<User className="w-5 h-5 text-blue-500" />}
@@ -118,47 +184,173 @@ export default function BasicInfo() {
             onChange={(e) => handleFieldChange("contactName", e.target.value)}
             error={!!errors.contactName}
           />
-          {errors.contactName && <span className="text-xs text-red-500 ml-1">{errors.contactName}</span>}
+          {errors.contactName && (
+            <span className="text-xs text-red-500 ml-1">
+              {errors.contactName}
+            </span>
+          )}
         </div>
 
         <div className="space-y-2">
-          <label className="text-sm font-bold text-slate-700 uppercase tracking-wider ml-1">Contact No *</label>
-          <Input
-            placeholder="e.g. 9876543210"
-            icon={<Phone className="w-5 h-5 text-blue-500" />}
-            value={formData.contactNo}
-            onChange={(e) => handleNumericInput("contactNo", e.target.value)}
-            error={!!errors.contactNo}
-          />
-          {errors.contactNo && <span className="text-xs text-red-500 ml-1">{errors.contactNo}</span>}
+          <label className="text-sm font-bold text-slate-700 uppercase tracking-wider ml-1">
+            Contact No *
+          </label>
+          <div className="flex gap-2">
+            <div className="w-1/3">
+              <Autocomplete
+                options={countries}
+                getOptionLabel={(option) =>
+                  `+${option.phonecode} (${option.isoCode})`
+                }
+                value={
+                  countries.find((c) => c.phonecode === formData.countryCode) ||
+                  null
+                }
+                onChange={(_, newValue) =>
+                  handleFieldChange("countryCode", newValue?.phonecode || "")
+                }
+                renderOption={(props, option) => (
+                  <Box component="li" {...props} sx={{ fontSize: "0.875rem" }}>
+                    <span className="mr-2 text-lg">
+                      {getFlagEmoji(option.isoCode)}
+                    </span>
+                    +{option.phonecode} ({option.isoCode})
+                  </Box>
+                )}
+                renderInput={(params) => (
+                  <TextField
+                    {...params}
+                    placeholder="+91"
+                    size="small"
+                    sx={{
+                      "& .MuiOutlinedInput-root": {
+                        borderRadius: "0.75rem",
+                        backgroundColor: "#f8fafc",
+                        "& fieldset": { border: "1px solid #e2e8f0" },
+                        "&:hover fieldset": { borderColor: "#3b82f6" },
+                        "&.Mui-focused fieldset": {
+                          borderColor: "#3b82f6",
+                          borderWidth: "1px",
+                        },
+                      },
+                    }}
+                  />
+                )}
+              />
+            </div>
+            <div className="flex-1">
+              <Input
+                placeholder="Mobile number"
+                icon={<Phone className="w-5 h-5 text-blue-500" />}
+                value={formData.contactNo}
+                onChange={(e) =>
+                  handleNumericInput("contactNo", e.target.value)
+                }
+                error={!!errors.contactNo}
+              />
+            </div>
+          </div>
+          {errors.contactNo && (
+            <span className="text-xs text-red-500 ml-1">
+              {errors.contactNo}
+            </span>
+          )}
         </div>
 
         <div className="space-y-2">
-          <label className="text-sm font-bold text-slate-700 uppercase tracking-wider ml-1">Emergency Contact Name *</label>
+          <label className="text-sm font-bold text-slate-700 uppercase tracking-wider ml-1">
+            Emergency Contact Name *
+          </label>
           <Input
             placeholder="e.g. Jane Smith"
             icon={<User className="w-5 h-5 text-blue-500" />}
             value={formData.emergencyContactName}
-            onChange={(e) => handleFieldChange("emergencyContactName", e.target.value)}
+            onChange={(e) =>
+              handleFieldChange("emergencyContactName", e.target.value)
+            }
             error={!!errors.emergencyContactName}
           />
-          {errors.emergencyContactName && <span className="text-xs text-red-500 ml-1">{errors.emergencyContactName}</span>}
+          {errors.emergencyContactName && (
+            <span className="text-xs text-red-500 ml-1">
+              {errors.emergencyContactName}
+            </span>
+          )}
         </div>
 
         <div className="space-y-2">
-          <label className="text-sm font-bold text-slate-700 uppercase tracking-wider ml-1">Emergency Contact Number *</label>
-          <Input
-            placeholder="e.g. 9494949494"
-            icon={<Phone className="w-5 h-5 text-blue-500" />}
-            value={formData.emergencyContactNumber}
-            onChange={(e) => handleNumericInput("emergencyContactNumber", e.target.value)}
-            error={!!errors.emergencyContactNumber}
-          />
-          {errors.emergencyContactNumber && <span className="text-xs text-red-500 ml-1">{errors.emergencyContactNumber}</span>}
+          <label className="text-sm font-bold text-slate-700 uppercase tracking-wider ml-1">
+            Emergency Contact Number *
+          </label>
+          <div className="flex gap-2">
+            <div className="w-1/3">
+              <Autocomplete
+                options={countries}
+                getOptionLabel={(option) =>
+                  `+${option.phonecode} (${option.isoCode})`
+                }
+                value={
+                  countries.find(
+                    (c) => c.phonecode === formData.emergencyCountryCode,
+                  ) || null
+                }
+                onChange={(_, newValue) =>
+                  handleFieldChange(
+                    "emergencyCountryCode",
+                    newValue?.phonecode || "",
+                  )
+                }
+                renderOption={(props, option) => (
+                  <Box component="li" {...props} sx={{ fontSize: "0.875rem" }}>
+                    <span className="mr-2 text-lg">
+                      {getFlagEmoji(option.isoCode)}
+                    </span>
+                    +{option.phonecode} ({option.isoCode})
+                  </Box>
+                )}
+                renderInput={(params) => (
+                  <TextField
+                    {...params}
+                    placeholder="+91"
+                    size="small"
+                    sx={{
+                      "& .MuiOutlinedInput-root": {
+                        borderRadius: "0.75rem",
+                        backgroundColor: "#f8fafc",
+                        "& fieldset": { border: "1px solid #e2e8f0" },
+                        "&:hover fieldset": { borderColor: "#3b82f6" },
+                        "&.Mui-focused fieldset": {
+                          borderColor: "#3b82f6",
+                          borderWidth: "1px",
+                        },
+                      },
+                    }}
+                  />
+                )}
+              />
+            </div>
+            <div className="flex-1">
+              <Input
+                placeholder="Emergency number"
+                icon={<Phone className="w-5 h-5 text-blue-500" />}
+                value={formData.emergencyContactNumber}
+                onChange={(e) =>
+                  handleNumericInput("emergencyContactNumber", e.target.value)
+                }
+                error={!!errors.emergencyContactNumber}
+              />
+            </div>
+          </div>
+          {errors.emergencyContactNumber && (
+            <span className="text-xs text-red-500 ml-1">
+              {errors.emergencyContactNumber}
+            </span>
+          )}
         </div>
 
         <div className="md:col-span-2 space-y-2">
-          <label className="text-sm font-bold text-slate-700 uppercase tracking-wider ml-1">Address</label>
+          <label className="text-sm font-bold text-slate-700 uppercase tracking-wider ml-1">
+            Address *
+          </label>
           <div className="relative">
             <MapPin className="absolute left-4 top-4 w-5 h-5 text-blue-500" />
             <textarea
@@ -168,56 +360,127 @@ export default function BasicInfo() {
               onChange={(e) => handleFieldChange("address", e.target.value)}
             />
           </div>
-          {errors.address && <span className="text-xs text-red-500 ml-1">{errors.address}</span>}
+          {errors.address && (
+            <span className="text-xs text-red-500 ml-1">{errors.address}</span>
+          )}
         </div>
 
         <div className="space-y-2">
-          <label className="text-sm font-bold text-slate-700 uppercase tracking-wider ml-1">State *</label>
-          <Input
-            placeholder="e.g. Tamil Nadu"
-            value={formData.state}
-            onChange={(e) => handleFieldChange("state", e.target.value)}
-            error={!!errors.state}
+          <label className="text-sm font-bold text-slate-700 uppercase tracking-wider ml-1">
+            Country *
+          </label>
+          <Autocomplete
+            options={countries}
+            getOptionLabel={(option) => option.name}
+            value={
+              countries.find((c) => c.isoCode === formData.country) || null
+            }
+            onChange={(_, newValue) =>
+              handleFieldChange("country", newValue?.isoCode || "")
+            }
+            renderOption={(props, option) => (
+              <Box component="li" {...props} sx={{ fontSize: "0.875rem" }}>
+                <span className="mr-2 text-lg">
+                  {getFlagEmoji(option.isoCode)}
+                </span>
+                {option.name}
+              </Box>
+            )}
+            renderInput={(params) => (
+              <TextField
+                {...params}
+                placeholder="Select Country"
+                size="small"
+                error={!!errors.country}
+                sx={{
+                  "& .MuiOutlinedInput-root": {
+                    borderRadius: "0.75rem",
+                    padding: "4px 12px",
+                    backgroundColor: "#f8fafc",
+                    "& fieldset": { border: "1px solid #e2e8f0" },
+                    "&:hover fieldset": { borderColor: "#3b82f6" },
+                    "&.Mui-focused fieldset": {
+                      borderColor: "#3b82f6",
+                      borderWidth: "1px",
+                    },
+                  },
+                }}
+              />
+            )}
           />
-          {errors.state && <span className="text-xs text-red-500 ml-1">{errors.state}</span>}
+          {errors.country && (
+            <span className="text-xs text-red-500 ml-1">{errors.country}</span>
+          )}
         </div>
 
         <div className="space-y-2">
-          <label className="text-sm font-bold text-slate-700 uppercase tracking-wider ml-1">Country *</label>
-          <Input
-            placeholder="e.g. India"
-            value={formData.country}
-            onChange={(e) => handleFieldChange("country", e.target.value)}
-            error={!!errors.country}
+          <label className="text-sm font-bold text-slate-700 uppercase tracking-wider ml-1">
+            Province/State *
+          </label>
+          <Autocomplete
+            options={states}
+            getOptionLabel={(option) => option.name}
+            value={states.find((s) => s.isoCode === formData.state) || null}
+            onChange={(_, newValue) =>
+              handleFieldChange("state", newValue?.isoCode || "")
+            }
+            disabled={!formData.country}
+            renderInput={(params) => (
+              <TextField
+                {...params}
+                placeholder="Select State"
+                size="small"
+                error={!!errors.state}
+                sx={{
+                  "& .MuiOutlinedInput-root": {
+                    borderRadius: "0.75rem",
+                    padding: "4px 12px",
+                    backgroundColor: formData.country ? "#f8fafc" : "#f1f5f9",
+                    "& fieldset": { border: "1px solid #e2e8f0" },
+                    "&:hover fieldset": { borderColor: "#3b82f6" },
+                    "&.Mui-focused fieldset": {
+                      borderColor: "#3b82f6",
+                      borderWidth: "1px",
+                    },
+                  },
+                }}
+              />
+            )}
           />
-          {errors.country && <span className="text-xs text-red-500 ml-1">{errors.country}</span>}
+          {errors.state && (
+            <span className="text-xs text-red-500 ml-1">{errors.state}</span>
+          )}
         </div>
 
         <div className="space-y-2">
-          <label className="text-sm font-bold text-slate-700 uppercase tracking-wider ml-1">Zip Code *</label>
+          <label className="text-sm font-bold text-slate-700 uppercase tracking-wider ml-1">
+            Zip Code *
+          </label>
           <Input
             placeholder="e.g. 600001"
             value={formData.zipCode}
             onChange={(e) => handleNumericInput("zipCode", e.target.value)}
             error={!!errors.zipCode}
           />
-          {errors.zipCode && <span className="text-xs text-red-500 ml-1">{errors.zipCode}</span>}
+          {errors.zipCode && (
+            <span className="text-xs text-red-500 ml-1">{errors.zipCode}</span>
+          )}
         </div>
       </div>
 
       <div className="flex flex-col-reverse md:flex-row justify-between items-center gap-4 pt-6 border-t border-slate-100">
         <button
-          onClick={() => router.push('/location')}
+          onClick={() => router.push("/location")}
           className="text-slate-400 font-bold hover:text-slate-600 transition-colors uppercase tracking-widest text-xs"
         >
           Cancel
         </button>
         <button
           onClick={handleNext}
-          disabled={isLoading}
-          className="w-full md:w-auto flex items-center justify-center gap-3 bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-xl font-bold uppercase tracking-widest text-xs shadow-lg shadow-blue-500/20 transition-all active:scale-[0.98] disabled:opacity-50"
+          disabled={isLoading || !isFormValid}
+          className="w-full md:w-auto flex items-center justify-center gap-3 bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-xl font-bold uppercase tracking-widest text-xs shadow-lg shadow-blue-500/20 transition-all active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed"
         >
-          {isLoading ? 'Saving...' : 'Save and Continue'}
+          {isLoading ? "Saving..." : "Save and Continue"}
           {!isLoading && <ArrowRight className="w-4 h-4 animate-pulse" />}
         </button>
       </div>

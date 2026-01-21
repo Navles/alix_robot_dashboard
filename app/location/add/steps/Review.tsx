@@ -12,10 +12,14 @@ import {
   Bot,
 } from "lucide-react";
 import { useRouter } from "next/navigation";
+import { Country, State } from "country-state-city";
 
 export default function Review() {
   const { formData, prevStep, setIsLoading, isLoading } = useLocation();
   const router = useRouter();
+
+  const countryName = Country.getCountryByCode(formData.country)?.name || formData.country;
+  const stateName = State.getStateByCodeAndCountry(formData.state, formData.country)?.name || formData.state;
 
   const handleFinish = async () => {
     setIsLoading(true);
@@ -57,12 +61,12 @@ export default function Review() {
             <SummaryItem label="Status" value={formData.status} />
             <SummaryItem
               label="Contact"
-              value={`${formData.contactName} (${formData.contactNo})`}
+              value={`${formData.contactName} (+${formData.countryCode} ${formData.contactNo})`}
             />
             <SummaryItem label="Email" value={formData.email} />
             <SummaryItem
               label="Address"
-              value={`${formData.address}, ${formData.state}, ${formData.country} - ${formData.zipCode}`}
+              value={`${formData.address}, ${stateName}, ${countryName} - ${formData.zipCode}`}
             />
           </div>
         </div>

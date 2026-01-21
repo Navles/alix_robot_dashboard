@@ -1,26 +1,50 @@
 import { LocationFormData } from "./types";
+import { parsePhoneNumberFromString, CountryCode } from 'libphonenumber-js';
 
 export const validateBasicInfo = (formData: LocationFormData): Record<string, string> => {
     const errors: Record<string, string> = {};
 
-    if (!formData.organizationId || formData.organizationId === 'all') {
-        // strict check if 'all' is not a valid selection for creation, assuming 'all' means "All Organizations" filter
-        // but in context, maybe we need a specific org. leaving as is from original basic info logic or lack thereof? 
-        // Original BasicInfo didn't seem to validate organizationId explicitly in the `validate` function shown in `view_file`.
-        // It only validated locationName, contactName, contactNo, address.
-        // I will add it if it makes sense, but let's stick to the requested fields first.
-        // Actually, let's look at the original `BasicInfo.tsx` again.
-        // Original: `if (!formData.locationName) ...`
-        // I will stick to original + new fields.
+    // Name validation: Do not able to accept special character or numbers in name
+    const nameRegex = /^[a-zA-Z\s]+$/;
+    if (!formData.locationName.trim()) {
+        errors.locationName = 'Location name is required';
+    } else if (!nameRegex.test(formData.locationName)) {
+        errors.locationName = 'Location name cannot contain special characters';
     }
 
-    if (!formData.locationName.trim()) errors.locationName = 'Location name is required';
-    if (!formData.contactName.trim()) errors.contactName = 'Contact name is required';
-    if (!formData.contactNo.trim()) {
-        errors.contactNo = 'Contact number is required';
-    } else if (!/^\d{5,15}$/.test(formData.contactNo.replace(/\D/g, ''))) {
-        errors.contactNo = 'Contact number must be between 5 and 15 digits';
+    if (!formData.contactName.trim()) {
+        errors.contactName = 'Contact name is required';
+    } else if (!nameRegex.test(formData.contactName)) {
+        errors.contactName = 'Contact name cannot contain special characters';
     }
+
+    if (!formData.emergencyContactName.trim()) {
+        errors.emergencyContactName = 'Emergency contact name is required';
+    } else if (!nameRegex.test(formData.emergencyContactName)) {
+        errors.emergencyContactName = 'Emergency contact name cannot contain special characters';
+    }
+
+    // Phone validation based on international code
+    const validatePhone = (phone: string, code: string, isoCountry: string) => {
+        if (!phone.trim()) return 'Phone number is required';
+        try {
+            // Combine code and number for robust validation
+            const fullPhone = `+${code}${phone}`;
+            const phoneNumber = parsePhoneNumberFromString(fullPhone, isoCountry as CountryCode);
+            if (!phoneNumber || !phoneNumber.isValid()) {
+                return 'Invalid mobile number for selected country';
+            }
+        } catch (e) {
+            return 'Invalid phone format';
+        }
+        return null;
+    };
+
+    const contactError = validatePhone(formData.contactNo, formData.countryCode, formData.country);
+    if (contactError) errors.contactNo = contactError;
+
+    const emergencyError = validatePhone(formData.emergencyContactNumber, formData.emergencyCountryCode, formData.country);
+    if (emergencyError) errors.emergencyContactNumber = emergencyError;
 
     if (!formData.email.trim()) {
         errors.email = 'Email is required';
@@ -28,15 +52,14 @@ export const validateBasicInfo = (formData: LocationFormData): Record<string, st
         errors.email = 'Invalid email format';
     }
 
-    if (!formData.emergencyContactName.trim()) errors.emergencyContactName = 'Emergency contact name is required';
-
-    if (!formData.emergencyContactNumber.trim()) {
-        errors.emergencyContactNumber = 'Emergency contact number is required';
-    } else if (!/^\d{5,15}$/.test(formData.emergencyContactNumber.replace(/\D/g, ''))) {
-        errors.emergencyContactNumber = 'Emergency number must be between 5 and 15 digits';
+    // Address validation: allow particular special character to get address (e.g. , . # / -)
+    const addressRegex = /^[a-zA-Z0-9\s,.\-#/()]+$/;
+    if (!formData.address.trim()) {
+        errors.address = 'Address is required';
+    } else if (!addressRegex.test(formData.address)) {
+        errors.address = 'Address contains invalid special characters';
     }
 
-    if (!formData.address.trim()) errors.address = 'Address is required';
     if (!formData.state.trim()) errors.state = 'State is required';
     if (!formData.country.trim()) errors.country = 'Country is required';
 
