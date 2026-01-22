@@ -33,13 +33,12 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
   }
 
   return (
-    <div className="flex min-h-screen" style={{ backgroundColor: theme.colors.background.main }}>
+    <div className="flex h-screen overflow-hidden" style={{ backgroundColor: theme.colors.background.main }}>
       <Sidebar isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} />
-      
-      <main className="flex-1 ml-5 transition-all duration-300 w-full">
-        <div className="md:ml-[260px] min-h-screen flex flex-col">
 
-          <div className="p-4 md:p-6 flex-1">
+      <main className="flex-1 ml-0 md:ml-[280px] transition-all duration-300 flex flex-col h-screen overflow-hidden">
+        <div className="flex-1 overflow-y-auto overflow-x-hidden p-2 md:p-4 w-full">
+          <div className="max-w-7xl mx-auto w-full">
             {children}
           </div>
         </div>
