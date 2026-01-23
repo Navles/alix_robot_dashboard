@@ -52,8 +52,8 @@ const LoginPage = () => {
         // Basic login simulation
         console.log("Logging in with:", email);
         // Simulate API call
-        await new Promise(resolve => setTimeout(resolve, 1500));
-        
+        await new Promise((resolve) => setTimeout(resolve, 1500));
+
         // Success! Save "auth" state (for demo purposes)
         localStorage.setItem("isLoggedIn", "true");
         router.push("/dashboard");
@@ -70,7 +70,7 @@ const LoginPage = () => {
       {/* Global Background Gradient & Decorative Circles */}
       <div className="absolute inset-0 z-0 overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-br from-[#0A3776] via-[#0A3776] to-[#1e40af]" />
-        
+
         {/* Decorative Circular Elements (Matching Reference Image) */}
         <motion.div
           animate={{ scale: [1, 1.05, 1], opacity: [0.1, 0.15, 0.1] }}
@@ -108,8 +108,7 @@ const LoginPage = () => {
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.8, type: "spring" }}
               className="mb-12 inline-block"
-            >
-            </motion.div>
+            ></motion.div>
 
             {/* Hero Robot Image Overlapping Background Text */}
             <motion.div
@@ -118,16 +117,15 @@ const LoginPage = () => {
               transition={{ duration: 1, delay: 0.2 }}
               className="relative mb-10"
             >
-              <img 
-                src="/footer-image.png" 
-                alt="ALIX Robot" 
+              <img
+                src="/footer-image.png"
+                alt="ALIX Robot"
                 className="w-full max-w-lg h-auto drop-shadow-[0_80px_80px_rgba(0,0,0,0.6)] z-20 relative"
               />
               {/* Ambient glow around robot */}
               <div className="absolute inset-0 bg-blue-500/20 blur-[120px] -z-10" />
             </motion.div>
           </div>
-
         </div>
       </div>
 
@@ -142,10 +140,14 @@ const LoginPage = () => {
           {/* Header with Text and Logo */}
           <div className="flex flex-row items-center justify-between mb-12 px-2">
             <div className="flex flex-col text-left">
-              <h2 className="text-5xl font-extrabold text-white mb-3 tracking-tight">Welcome Back</h2>
-              <p className="text-blue-100/70 font-semibold text-xl">Please sign in to your account</p>
+              <h2 className="text-5xl font-extrabold text-white mb-3 tracking-tight">
+                Welcome Back
+              </h2>
+              <p className="text-blue-100/70 font-semibold text-xl">
+                Please sign in to your account
+              </p>
             </div>
-            
+
             <motion.div
               initial={{ scale: 0.8, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
@@ -162,7 +164,11 @@ const LoginPage = () => {
                 }}
                 className="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent -skew-x-12 z-0"
               />
-              <img src="/logo.png" alt="logo" className="w-20 h-20 z-10 drop-shadow-[0_0_15px_rgba(255,255,255,0.5)]" />
+              <img
+                src="/logo.png"
+                alt="logo"
+                className="w-20 h-20 z-10 drop-shadow-[0_0_15px_rgba(255,255,255,0.5)]"
+              />
               <div className="absolute inset-0 rounded-[2.5rem] border border-blue-400/20 pointer-events-none" />
             </motion.div>
           </div>
@@ -170,7 +176,9 @@ const LoginPage = () => {
           <Card className="bg-white border-none shadow-[0_50px_100px_-20px_rgba(0,0,0,0.3),0_30px_60px_-30px_rgba(0,0,0,0.35),0_-18px_60px_-10px_rgba(255,255,255,0.05)] rounded-[2.5rem] p-12 md:p-14">
             <form onSubmit={handleSubmit} className="space-y-10">
               <div className="space-y-4">
-                <label className="text-xs font-semibold text-slate-500 uppercase tracking-[0.2em] ml-1 -mt-0.5 block">Email Address</label>
+                <label className="text-xs font-semibold text-slate-500 uppercase tracking-[0.2em] ml-1 -mt-0.5 block">
+                  Email Address
+                </label>
                 <Input
                   type="email"
                   placeholder="name@company.com"
@@ -196,8 +204,13 @@ const LoginPage = () => {
 
               <div className="space-y-4">
                 <div className="flex justify-between items-center px-1">
-                  <label className="text-xs font-semibold text-slate-500 uppercase tracking-[0.2em] -mt-0.5 block">Password</label>
-                  <button type="button" className="text-xs font-bold text-blue-500 hover:text-blue-600 transition-colors">
+                  <label className="text-xs font-semibold text-slate-500 uppercase tracking-[0.2em] -mt-0.5 block">
+                    Password
+                  </label>
+                  <button
+                    type="button"
+                    className="text-xs font-bold text-blue-500 hover:text-blue-600 transition-colors"
+                  >
                     Forgot Password?
                   </button>
                 </div>
@@ -249,7 +262,6 @@ const LoginPage = () => {
           </Card>
         </motion.div>
       </div>
-      
     </div>
   );
 };

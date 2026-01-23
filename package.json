@@ -21,6 +21,7 @@
     "clsx": "^2.1.1",
     "country-state-city": "^3.2.1",
     "dayjs": "^1.11.19",
+    "firebase": "^12.7.0",
     "framer-motion": "^12.25.0",
     "libphonenumber-js": "^1.12.34",
     "lucide-react": "^0.562.0",

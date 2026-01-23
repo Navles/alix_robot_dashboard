@@ -12,6 +12,7 @@ interface DashboardLayoutProps {
 
 export default function DashboardLayout({ children }: DashboardLayoutProps) {
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [isCollapsed, setIsCollapsed] = useState(false);
   const [isCheckingAuth, setIsCheckingAuth] = useState(true);
   const router = useRouter();
 
@@ -34,9 +35,21 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
 
   return (
     <div className="flex h-screen overflow-hidden" style={{ backgroundColor: theme.colors.background.main }}>
-      <Sidebar isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} />
+      <Sidebar
+        isOpen={sidebarOpen}
+        onClose={() => setSidebarOpen(false)}
+        collapsed={isCollapsed}
+        onToggleCollapse={() => setIsCollapsed(!isCollapsed)}
+      />
 
-      <main className="flex-1 ml-0 md:ml-[280px] transition-all duration-300 flex flex-col h-screen overflow-hidden">
+      <main
+        className="flex-1 transition-all duration-300 flex flex-col h-screen overflow-hidden"
+        style={{
+          marginLeft: typeof window !== 'undefined' && window.innerWidth >= 768
+            ? (isCollapsed ? '80px' : '280px')
+            : '0'
+        }}
+      >
         <div className="flex-1 overflow-y-auto overflow-x-hidden p-2 md:p-4 w-full">
           <div className="max-w-7xl mx-auto w-full">
             {children}
