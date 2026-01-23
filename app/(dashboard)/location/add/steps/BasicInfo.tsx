@@ -15,8 +15,11 @@ import {
   Search,
 } from "lucide-react";
 import { locationService } from "../utils";
+import { organizationService, Organization } from "@/lib/api/services/organizationService";
 import { validateBasicInfo } from "../validation";
 import { useRouter, useSearchParams } from "next/navigation";
+import { useEffect, useCallback } from "react";
+
 import { Country, State, ICountry } from "country-state-city";
 import { Autocomplete, TextField, Box } from "@mui/material";
 
@@ -33,7 +36,9 @@ export default function BasicInfo() {
   const { formData, updateFormData, nextStep, setIsLoading, isLoading } =
     useLocation();
   const [errors, setErrors] = useState<Record<string, string>>({});
+  const [organizations, setOrganizations] = useState<Organization[]>([]);
   const router = useRouter();
+
 
   // Get all countries
   const countries = Country.getAllCountries();
@@ -42,6 +47,26 @@ export default function BasicInfo() {
   const states = formData.country
     ? State.getStatesOfCountry(formData.country)
     : [];
+
+  const fetchOrganizations = useCallback(async () => {
+    try {
+      const response = await organizationService.getOrganizations({});
+      if (response && response.data) {
+        setOrganizations(response.data);
+        // Default to first organization if not set
+        if (!formData.organizationId && response.data.length > 0) {
+          updateFormData({ ...formData, organizationId: response.data[0].orgCode });
+        }
+      }
+    } catch (error) {
+      console.error("Failed to fetch organizations:", error);
+    }
+  }, [formData.organizationId, updateFormData]);
+
+  useEffect(() => {
+    fetchOrganizations();
+  }, [fetchOrganizations]);
+
 
   const searchParams = useSearchParams();
   const isEditMode = !!searchParams.get("id");
@@ -83,11 +108,7 @@ export default function BasicInfo() {
     if (isFormValid) {
       setIsLoading(true);
       try {
-        // Simulation / API Call
-        console.log("Saving Basic Info:", formData);
-
-        // Mock delay
-        await new Promise((resolve) => setTimeout(resolve, 800));
+        // For now, wizard follows a client-side split but we might eventually save here
         nextStep();
       } catch (error) {
         console.error("Failed to save basic info", error);
@@ -110,10 +131,7 @@ export default function BasicInfo() {
             onChange={(e) =>
               handleFieldChange("organizationId", e.target.value)
             }
-            options={[
-              { label: "All Organization", value: "all" },
-              { label: "Alai Technologies", value: "alai" },
-            ]}
+            options={organizations.map(org => ({ label: org.orgName, value: org.orgCode }))}
           />
         </div>
 

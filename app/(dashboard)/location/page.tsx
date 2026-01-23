@@ -12,7 +12,7 @@ import { organizationService, Organization } from "@/lib/api/services/organizati
 import { useEffect, useState, useCallback } from "react";
 
 export default function LocationPage() {
-  const [organizationId, setOrganizationId] = useState<string>("all");
+  const [organizationId, setOrganizationId] = useState<string>("");
   const [data, setData] = useState<Location[]>([]);
   const [organizations, setOrganizations] = useState<Organization[]>([]);
   const [isLoading, setIsLoading] = useState(true);
@@ -24,9 +24,14 @@ export default function LocationPage() {
 
   const fetchOrganizations = async () => {
     try {
-      const response = await organizationService.getOrganizations({ pageNo: 0, pageSize: 100, sortBy: 'orgName' });
-      if (response && response.data) {
+      // Fetch organizations with empty parameters as requested
+      const response = await organizationService.getOrganizations({});
+      if (response && response.data && response.data.length > 0) {
         setOrganizations(response.data);
+        // Set first organization as default if none selected
+        if (!organizationId || organizationId === "all") {
+          setOrganizationId(response.data[0].orgCode);
+        }
       }
     } catch (error) {
       console.error("Error fetching organizations:", error);
@@ -37,19 +42,19 @@ export default function LocationPage() {
     setIsLoading(true);
     try {
       let response;
-      if (organizationId && organizationId !== "all") {
-        response = await locationService.searchLocations({
-          organizationCode: organizationId,
-          pageNo: pagination.pageIndex,
-          pageSize: pagination.pageSize,
-        });
-      } else {
-        response = await locationService.getLocations({
-          pageNo: pagination.pageIndex,
-          pageSize: pagination.pageSize,
-          sortBy: "locationName",
-        });
+
+      if (!organizationId || organizationId === "all") {
+        setIsLoading(false);
+        return;
       }
+
+      response = await locationService.getLocations({
+        pageNo: pagination.pageIndex,
+        pageSize: pagination.pageSize,
+        sortBy: "locationName",
+        organizationCode: organizationId,
+      });
+
       if (response) {
         setData(response.data || []);
         setTotalRows(response.total || 0);
@@ -160,10 +165,7 @@ export default function LocationPage() {
               name="organizationId"
               value={organizationId}
               onChange={(e) => setOrganizationId(e.target.value)}
-              options={[
-                { label: "All Organization", value: "all" },
-                ...organizations.map(org => ({ label: org.orgName, value: org.orgCode }))
-              ]}
+              options={organizations.map(org => ({ label: org.orgName, value: org.orgCode }))}
             />
           </div>
 

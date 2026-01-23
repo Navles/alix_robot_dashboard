@@ -20,6 +20,7 @@ interface OrganizationContextType {
     setIsAddModalOpen: (open: boolean) => void;
     isEditMode: boolean;
     editingId: string | null;
+    isFetchingDetails: boolean;
     formData: OrganizationFormData;
     errors: Record<string, string>;
 
@@ -45,6 +46,7 @@ export function OrganizationProvider({ children }: { children: ReactNode }) {
     const [isAddModalOpen, setIsAddModalOpen] = useState(false);
     const [isEditMode, setIsEditMode] = useState(false);
     const [editingId, setEditingId] = useState<string | null>(null);
+    const [isFetchingDetails, setIsFetchingDetails] = useState(false);
     const [formData, setFormData] = useState<OrganizationFormData>(INITIAL_FORM_DATA);
     const [errors, setErrors] = useState<Record<string, string>>({});
 
@@ -112,6 +114,10 @@ export function OrganizationProvider({ children }: { children: ReactNode }) {
     };
 
     const handleEdit = async (orgCode: string) => {
+        setIsEditMode(true);
+        setEditingId(orgCode);
+        setIsAddModalOpen(true);
+        setIsFetchingDetails(true);
         try {
             const org = await organizationService.getOrganizationByCode(orgCode);
             if (org) {
@@ -119,8 +125,8 @@ export function OrganizationProvider({ children }: { children: ReactNode }) {
                     name: org.orgName || "",
                     email: org.emailId || "",
                     phone: org.phoneNo || "",
-                    emergencyName: "",
-                    emergencyPhone: "",
+                    emergencyName: org.emergencyName || "",
+                    emergencyPhone: org.emergencyPhone || "",
                     city: org.city || "",
                     state: org.state || "",
                     country: org.country || "",
@@ -130,12 +136,11 @@ export function OrganizationProvider({ children }: { children: ReactNode }) {
                         ? org.status.charAt(0).toUpperCase() + org.status.slice(1).toLowerCase()
                         : "Pending")
                 });
-                setIsEditMode(true);
-                setEditingId(orgCode);
-                setIsAddModalOpen(true);
             }
         } catch (error) {
             console.error("Failed to fetch organization details", error);
+        } finally {
+            setIsFetchingDetails(false);
         }
     };
 
@@ -177,6 +182,8 @@ export function OrganizationProvider({ children }: { children: ReactNode }) {
                 state: formData.state,
                 country: formData.country,
                 zipCode: formData.zipCode,
+                emergencyName: formData.emergencyName,
+                emergencyPhone: formData.emergencyPhone,
                 status: formData.status.toUpperCase() as 'ACTIVE' | 'PENDING' | 'INACTIVE',
             };
 
@@ -212,6 +219,7 @@ export function OrganizationProvider({ children }: { children: ReactNode }) {
                 setIsAddModalOpen,
                 isEditMode,
                 editingId,
+                isFetchingDetails,
                 formData,
                 errors,
                 handleInputChange,
