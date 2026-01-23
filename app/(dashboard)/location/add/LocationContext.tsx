@@ -2,6 +2,7 @@
 
 import React, { createContext, useContext, useState, ReactNode } from 'react';
 import { Step, LocationFormData, LocationContextType, FloorConfig } from './types';
+import { locationService } from '@/lib/api/services/locationService';
 
 const initialFormData: LocationFormData = {
   organizationId: 'all',
@@ -38,50 +39,38 @@ export function LocationProvider({ children }: { children: ReactNode }) {
   const locationId = searchParams.get('id');
 
   useEffect(() => {
-    if (locationId) {
-      // Simulate fetching data
-      setIsLoading(true);
-      // In a real app, this would be an API call: locationService.getById(locationId)
-      // For now, we'll populate with mock data that matches the table + extra fields for other steps
-      setTimeout(() => {
-        setFormData({
-          organizationId: 'alai',
-          locationName: 'Downtown Tech Park', // Matches LOC001 from table
-          contactName: 'Rahul Sharma',
-          contactNo: '9876543210',
-          email: 'rahul.s@techpark.com',
-          status: 'active',
-          emergencyContactName: 'Amit Verma',
-          emergencyContactNumber: '9988776655',
-          address: '123 Innovation Drive, Sector 5\nBangalore',
-          state: 'Karnataka',
-          country: 'India',
-          zipCode: '560100',
-          floors: [
-            {
-              floorNumber: 1,
-              washrooms: [
-                {
-                  id: 'w1',
-                  name: 'Ground Floor Restroom',
-                  gender: 'male',
-                  fixtures: [
-                    { id: 'f1', type: 'Toilets', status: 'active', count: 2 },
-                    { id: 'f2', type: 'Washbasins', status: 'low_battery', count: 2 }
-                  ]
-                }
-              ]
-            }
-          ],
-          hasElevator: true,
-          files3d: [], // File objects can't be easily mocked/transferred, usually these would be URLs in real data
-          files2d: [],
-          filesChecklist: [],
-          locationCode: locationId
-        });
-        setIsLoading(false);
-      }, 500);
-    }
+    const fetchLocation = async () => {
+      if (locationId) {
+        setIsLoading(true);
+        try {
+          const response = await locationService.getLocationByCode(locationId);
+          if (response) {
+            const loc = response;
+            setFormData({
+              ...initialFormData,
+              organizationId: loc.organizationCode,
+              locationName: loc.locationName,
+              contactName: loc.contactName,
+              contactNo: loc.contactNumber,
+              email: loc.contactEmail,
+              status: loc.status.toLowerCase() as any,
+              emergencyContactName: loc.emergencyName,
+              emergencyContactNumber: loc.emergencyNumber,
+              address: loc.address,
+              locationCode: loc.locationCode,
+              hasElevator: loc.hasElevator,
+              // Note: floors and files are not directly mapped in this simple conversion
+            });
+          }
+        } catch (error) {
+          console.error('Error fetching location:', error);
+        } finally {
+          setIsLoading(false);
+        }
+      }
+    };
+
+    fetchLocation();
   }, [locationId]);
 
   const setStep = (step: Step) => setCurrentStep(step);

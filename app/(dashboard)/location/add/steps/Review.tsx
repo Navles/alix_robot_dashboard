@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { Country, State } from "country-state-city";
+import { locationService } from "@/lib/api/services/locationService";
 
 export default function Review() {
   const { formData, prevStep, setIsLoading, isLoading } = useLocation();
@@ -24,9 +25,28 @@ export default function Review() {
   const handleFinish = async () => {
     setIsLoading(true);
     try {
-      // Final API call simulation
-      await new Promise((resolve) => setTimeout(resolve, 2000));
+      const payload = {
+        organizationCode: formData.organizationId,
+        locationName: formData.locationName,
+        contactName: formData.contactName,
+        contactNumber: formData.contactNo,
+        contactEmail: formData.email,
+        emergencyName: formData.emergencyContactName,
+        emergencyNumber: formData.emergencyContactNumber,
+        address: formData.address,
+        noOfFloors: formData.floors.length,
+        hasElevator: formData.hasElevator,
+        status: formData.status.toUpperCase() as 'ACTIVE' | 'INACTIVE',
+      };
+
+      if (formData.locationCode) {
+        await locationService.updateLocation(formData.locationCode, payload);
+      } else {
+        await locationService.createLocation(payload);
+      }
       router.push("/location");
+    } catch (error) {
+      console.error("Failed to submit location:", error);
     } finally {
       setIsLoading(false);
     }
