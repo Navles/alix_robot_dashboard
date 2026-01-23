@@ -14,8 +14,14 @@ import {
   Globe,
   Search,
 } from "lucide-react";
+import {
+  organizationService,
+  Organization,
+} from "@/lib/api/services/organizationService";
 import { validateBasicInfo } from "../validation";
 import { useRouter, useSearchParams } from "next/navigation";
+import { useEffect, useCallback } from "react";
+
 import { Country, State, ICountry } from "country-state-city";
 import { Autocomplete, TextField, Box } from "@mui/material";
 import { locationService } from "@/lib/api/services/locationService";
@@ -40,6 +46,7 @@ export default function BasicInfo() {
     setLocationCode,
   } = useLocation();
   const [errors, setErrors] = useState<Record<string, string>>({});
+  const [organizations, setOrganizations] = useState<Organization[]>([]);
   const router = useRouter();
 
   // Get all countries
@@ -49,6 +56,28 @@ export default function BasicInfo() {
   const states = formData.country
     ? State.getStatesOfCountry(formData.country)
     : [];
+
+  const fetchOrganizations = useCallback(async () => {
+    try {
+      const response = await organizationService.getOrganizations({});
+      if (response && response.data) {
+        setOrganizations(response.data);
+        // Default to first organization if not set
+        if (!formData.organizationCode && response.data.length > 0) {
+          updateFormData({
+            ...formData,
+            organizationCode: response.data[0].orgCode,
+          });
+        }
+      }
+    } catch (error) {
+      console.error("Failed to fetch organizations:", error);
+    }
+  }, [formData.organizationCode, updateFormData]);
+
+  useEffect(() => {
+    fetchOrganizations();
+  }, [fetchOrganizations]);
 
   const searchParams = useSearchParams();
   const isEditMode = !!searchParams.get("id");
@@ -114,15 +143,15 @@ export default function BasicInfo() {
             Organization *
           </label>
           <Select
-            name="organizationId"
+            name="organizationCode"
             value={formData.organizationCode}
             onChange={(e) =>
               handleFieldChange("organizationCode", e.target.value)
             }
-            options={[
-              { label: "All Organization", value: "all" },
-              { label: "Alai Technologies", value: "ALA2301261" },
-            ]}
+            options={organizations.map((org) => ({
+              label: org.orgName,
+              value: org.orgCode,
+            }))}
           />
         </div>
 

@@ -8,12 +8,14 @@ export interface Organization {
   industry?: string;
   emailId: string;
   phoneNo: string;
-  status: 'Active' | 'Inactive' | 'Pending'; // Adjusted to match user's likely enum or string
+  status: 'ACTIVE' | 'INACTIVE' | 'PENDING'; // Adjusted to match backend pattern
   address?: string; // Might need mapping if backend structure differs
   city?: string;
   state?: string;
   country?: string;
   zipCode?: string;
+  emergencyName?: string;
+  emergencyPhone?: string;
   createdDateTime?: string;
   // Add other fields as per backend response
 }
@@ -32,8 +34,8 @@ export interface SearchOrganizationParams {
 
 export const organizationService = {
   // Default List API
-  getOrganizations: async (params: { pageNo: number; pageSize: number; sortBy: string }) => {
-    return apiService.getPaginated<Organization>('/organization', { ...params, page: params.pageNo });
+  getOrganizations: async (params: { pageNo?: number; pageSize?: number; sortBy?: string }) => {
+    return apiService.getPaginated<Organization>('/organization', { ...params, page: params.pageNo } as any);
   },
 
   // Search API
@@ -43,11 +45,13 @@ export const organizationService = {
 
   // Get Organization by Code
   getOrganizationByCode: async (orgCode: string) => {
+    if (!orgCode) throw new Error('Organization code is required');
     return apiService.get<Organization>(`/organization/code/${orgCode}`);
   },
 
   // Update Organization
   updateOrganization: async (orgCode: string, data: Partial<Organization>) => {
+    if (!orgCode) throw new Error('Organization code is required');
     return apiService.put<Organization>(`/organization/code/${orgCode}`, data);
   },
 
@@ -58,6 +62,7 @@ export const organizationService = {
 
   // Delete Organization
   deleteOrganization: async (orgCode: string) => {
+    if (!orgCode) throw new Error('Organization code is required');
     return apiService.delete<Organization>(`/organization/code/${orgCode}`);
   }
 };

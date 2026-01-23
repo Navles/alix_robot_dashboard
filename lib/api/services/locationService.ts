@@ -35,13 +35,8 @@ export interface SearchLocationParams {
 
 export const locationService = {
     // Get all locations (paginated)
-    getLocations: async (params: { pageNo: number; pageSize: number; sortBy: string }) => {
+    getLocations: async (params: { pageNo: number; pageSize: number; sortBy: string; organizationCode?: string }) => {
         return apiService.getPaginated<Location>('/location', { ...params, page: params.pageNo });
-    },
-
-    // Search locations
-    searchLocations: async (params: SearchLocationParams) => {
-        return apiService.getPaginated<Location>('/location/search', { ...params, page: params.pageNo || 0 } as any);
     },
 
     // Get location by code
