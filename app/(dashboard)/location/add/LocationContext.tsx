@@ -1,24 +1,29 @@
 "use client";
 
-import React, { createContext, useContext, useState, ReactNode } from 'react';
-import { Step, LocationFormData, LocationContextType, FloorConfig } from './types';
-import { locationService } from '@/lib/api/services/locationService';
+import React, { createContext, useContext, useState, ReactNode } from "react";
+import {
+  Step,
+  LocationFormData,
+  LocationContextType,
+  FloorConfig,
+} from "./types";
+import { locationService } from "@/lib/api/services/locationService";
 
 const initialFormData: LocationFormData = {
-  organizationId: 'all',
-  locationName: '',
-  contactName: '',
-  contactNo: '',
-  email: '',
-  status: 'active',
-  emergencyContactName: '',
-  emergencyCountryCode: '91',
-  emergencyContactNumber: '',
-  address: '',
-  state: '',
-  country: 'IN',
-  countryCode: '91',
-  zipCode: '',
+  organizationCode: "all",
+  locationName: "",
+  contactName: "",
+  contactNumber: "",
+  status: "PENDING",
+  emergencyCountryCode: "91",
+  emergencyName: "",
+  emergencyNumber: "",
+  contactEmail: "",
+  address: "",
+  state: "",
+  country: "IN",
+  countryCode: "91",
+  zipCode: "",
   floors: [],
   hasElevator: false,
   files3d: [],
@@ -26,17 +31,20 @@ const initialFormData: LocationFormData = {
   filesChecklist: [],
 };
 
-const LocationContext = createContext<LocationContextType | undefined>(undefined);
+const LocationContext = createContext<LocationContextType | undefined>(
+  undefined,
+);
 
-import { useSearchParams } from 'next/navigation';
-import { useEffect } from 'react';
+import { useSearchParams } from "next/navigation";
+import { useEffect } from "react";
 
 export function LocationProvider({ children }: { children: ReactNode }) {
   const [currentStep, setCurrentStep] = useState<Step>(1);
   const [formData, setFormData] = useState<LocationFormData>(initialFormData);
   const [isLoading, setIsLoading] = useState(false);
+  const [locationCode, setLocationCode] = useState<string>("");
   const searchParams = useSearchParams();
-  const locationId = searchParams.get('id');
+  const locationId = searchParams.get("id");
 
   useEffect(() => {
     const fetchLocation = async () => {
@@ -48,14 +56,14 @@ export function LocationProvider({ children }: { children: ReactNode }) {
             const loc = response;
             setFormData({
               ...initialFormData,
-              organizationId: loc.organizationCode,
+              organizationCode: loc.organizationCode,
               locationName: loc.locationName,
               contactName: loc.contactName,
-              contactNo: loc.contactNumber,
-              email: loc.contactEmail,
-              status: loc.status.toLowerCase() as any,
-              emergencyContactName: loc.emergencyName,
-              emergencyContactNumber: loc.emergencyNumber,
+              contactNumber: loc.contactNumber,
+              contactEmail: loc.contactEmail,
+              status: loc.status,
+              emergencyName: loc.emergencyName,
+              emergencyNumber: loc.emergencyNumber,
               address: loc.address,
               locationCode: loc.locationCode,
               hasElevator: loc.hasElevator,
@@ -63,7 +71,7 @@ export function LocationProvider({ children }: { children: ReactNode }) {
             });
           }
         } catch (error) {
-          console.error('Error fetching location:', error);
+          console.error("Error fetching location:", error);
         } finally {
           setIsLoading(false);
         }
@@ -98,6 +106,8 @@ export function LocationProvider({ children }: { children: ReactNode }) {
         updateFormData,
         isLoading,
         setIsLoading,
+        locationCode,
+        setLocationCode,
       }}
     >
       {children}
@@ -108,7 +118,7 @@ export function LocationProvider({ children }: { children: ReactNode }) {
 export function useLocation() {
   const context = useContext(LocationContext);
   if (context === undefined) {
-    throw new Error('useLocation must be used within a LocationProvider');
+    throw new Error("useLocation must be used within a LocationProvider");
   }
   return context;
 }

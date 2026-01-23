@@ -14,11 +14,11 @@ import {
   Globe,
   Search,
 } from "lucide-react";
-import { locationService } from "../utils";
 import { validateBasicInfo } from "../validation";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Country, State, ICountry } from "country-state-city";
 import { Autocomplete, TextField, Box } from "@mui/material";
+import { locationService } from "@/lib/api/services/locationService";
 
 // Helper to convert ISO code to flag emoji
 const getFlagEmoji = (isoCode: string) => {
@@ -30,8 +30,15 @@ const getFlagEmoji = (isoCode: string) => {
 };
 
 export default function BasicInfo() {
-  const { formData, updateFormData, nextStep, setIsLoading, isLoading } =
-    useLocation();
+  const {
+    formData,
+    updateFormData,
+    nextStep,
+    setIsLoading,
+    isLoading,
+    locationCode,
+    setLocationCode,
+  } = useLocation();
   const [errors, setErrors] = useState<Record<string, string>>({});
   const router = useRouter();
 
@@ -85,7 +92,9 @@ export default function BasicInfo() {
       try {
         // Simulation / API Call
         console.log("Saving Basic Info:", formData);
-
+        const response = await locationService.createLocation(formData);
+        console.log("response", response.LocationCode);
+        setLocationCode(response.LocationCode);
         // Mock delay
         await new Promise((resolve) => setTimeout(resolve, 800));
         nextStep();
@@ -106,13 +115,13 @@ export default function BasicInfo() {
           </label>
           <Select
             name="organizationId"
-            value={formData.organizationId}
+            value={formData.organizationCode}
             onChange={(e) =>
-              handleFieldChange("organizationId", e.target.value)
+              handleFieldChange("organizationCode", e.target.value)
             }
             options={[
               { label: "All Organization", value: "all" },
-              { label: "Alai Technologies", value: "alai" },
+              { label: "Alai Technologies", value: "ALA2301261" },
             ]}
           />
         </div>
@@ -128,12 +137,13 @@ export default function BasicInfo() {
               onChange={(e) =>
                 handleFieldChange(
                   "status",
-                  e.target.value as "active" | "pending",
+                  e.target.value as "ACTIVE" | "PENDING" | "INACTIVE",
                 )
               }
               options={[
-                { label: "Active", value: "active" },
-                { label: "Pending", value: "pending" },
+                { label: "Active", value: "ACTIVE" },
+                { label: "Pending", value: "PENDING" },
+                { label: "Inactive", value: "INACTIVE" },
               ]}
             />
           </div>
@@ -164,12 +174,14 @@ export default function BasicInfo() {
           <Input
             placeholder="e.g. contact@example.com"
             icon={<Mail className="w-5 h-5 text-blue-500" />}
-            value={formData.email}
-            onChange={(e) => handleFieldChange("email", e.target.value)}
-            error={!!errors.email}
+            value={formData.contactEmail}
+            onChange={(e) => handleFieldChange("contactEmail", e.target.value)}
+            error={!!errors.contactEmail}
           />
-          {errors.email && (
-            <span className="text-xs text-red-500 ml-1">{errors.email}</span>
+          {errors.contactEmail && (
+            <span className="text-xs text-red-500 ml-1">
+              {errors.contactEmail}
+            </span>
           )}
         </div>
 
@@ -242,17 +254,17 @@ export default function BasicInfo() {
               <Input
                 placeholder="Mobile number"
                 icon={<Phone className="w-5 h-5 text-blue-500" />}
-                value={formData.contactNo}
+                value={formData.contactNumber}
                 onChange={(e) =>
-                  handleNumericInput("contactNo", e.target.value)
+                  handleNumericInput("contactNumber", e.target.value)
                 }
-                error={!!errors.contactNo}
+                error={!!errors.contactNumber}
               />
             </div>
           </div>
-          {errors.contactNo && (
+          {errors.contactNumber && (
             <span className="text-xs text-red-500 ml-1">
-              {errors.contactNo}
+              {errors.contactNumber}
             </span>
           )}
         </div>
@@ -264,15 +276,13 @@ export default function BasicInfo() {
           <Input
             placeholder="e.g. Jane Smith"
             icon={<User className="w-5 h-5 text-blue-500" />}
-            value={formData.emergencyContactName}
-            onChange={(e) =>
-              handleFieldChange("emergencyContactName", e.target.value)
-            }
-            error={!!errors.emergencyContactName}
+            value={formData.emergencyName}
+            onChange={(e) => handleFieldChange("emergencyName", e.target.value)}
+            error={!!errors.emergencyName}
           />
-          {errors.emergencyContactName && (
+          {errors.emergencyName && (
             <span className="text-xs text-red-500 ml-1">
-              {errors.emergencyContactName}
+              {errors.emergencyName}
             </span>
           )}
         </div>
@@ -332,17 +342,17 @@ export default function BasicInfo() {
               <Input
                 placeholder="Emergency number"
                 icon={<Phone className="w-5 h-5 text-blue-500" />}
-                value={formData.emergencyContactNumber}
+                value={formData.emergencyNumber}
                 onChange={(e) =>
-                  handleNumericInput("emergencyContactNumber", e.target.value)
+                  handleNumericInput("emergencyNumber", e.target.value)
                 }
-                error={!!errors.emergencyContactNumber}
+                error={!!errors.emergencyNumber}
               />
             </div>
           </div>
-          {errors.emergencyContactNumber && (
+          {errors.emergencyNumber && (
             <span className="text-xs text-red-500 ml-1">
-              {errors.emergencyContactNumber}
+              {errors.emergencyNumber}
             </span>
           )}
         </div>

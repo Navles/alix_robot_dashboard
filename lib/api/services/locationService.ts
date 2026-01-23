@@ -1,4 +1,5 @@
 import apiService from '../service';
+import { LocationPayload } from '@/app/(dashboard)/location/add/types';
 
 export interface Location {
     organizationCode: string;
@@ -12,7 +13,13 @@ export interface Location {
     address: string;
     noOfFloors: number;
     hasElevator: boolean;
-    status: 'ACTIVE' | 'INACTIVE';
+    status: 'ACTIVE' | 'INACTIVE' | 'PENDING';
+}
+
+export interface CreateLocationResponse {
+
+    LocationCode: string;
+
 }
 
 export interface SearchLocationParams {
@@ -44,7 +51,10 @@ export const locationService = {
 
     // Create location
     createLocation: async (data: Partial<Location>) => {
-        return apiService.post<Location>('/location', data);
+        return apiService.post<CreateLocationResponse>('/location', data);
+    },
+    createBuilding: async (locationCode: string, data: LocationPayload) => {
+        return apiService.post<CreateLocationResponse>(`/location/buildingdetails/${locationCode}`, data);
     },
 
     // Update location

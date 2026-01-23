@@ -18,10 +18,10 @@ export const validateBasicInfo = (formData: LocationFormData): Record<string, st
         errors.contactName = 'Contact name cannot contain special characters';
     }
 
-    if (!formData.emergencyContactName.trim()) {
+    if (!formData.emergencyName.trim()) {
         errors.emergencyContactName = 'Emergency contact name is required';
-    } else if (!nameRegex.test(formData.emergencyContactName)) {
-        errors.emergencyContactName = 'Emergency contact name cannot contain special characters';
+    } else if (!nameRegex.test(formData.emergencyName)) {
+        errors.emergencyName = 'Emergency contact name cannot contain special characters';
     }
 
     // Phone validation based on international code
@@ -40,16 +40,16 @@ export const validateBasicInfo = (formData: LocationFormData): Record<string, st
         return null;
     };
 
-    const contactError = validatePhone(formData.contactNo, formData.countryCode, formData.country);
-    if (contactError) errors.contactNo = contactError;
+    const contactError = validatePhone(formData.contactNumber, formData.countryCode, formData.country);
+    if (contactError) errors.contactNumber = contactError;
 
-    const emergencyError = validatePhone(formData.emergencyContactNumber, formData.emergencyCountryCode, formData.country);
+    const emergencyError = validatePhone(formData.emergencyNumber, formData.emergencyCountryCode, formData.country);
     if (emergencyError) errors.emergencyContactNumber = emergencyError;
 
-    if (!formData.email.trim()) {
+    if (!formData.contactEmail.trim()) {
         errors.email = 'Email is required';
-    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
-        errors.email = 'Invalid email format';
+    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.contactEmail)) {
+        errors.contactEmail = 'Invalid email format';
     }
 
     // Address validation: allow particular special character to get address (e.g. , . # / -)

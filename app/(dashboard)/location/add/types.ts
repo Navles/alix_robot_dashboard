@@ -11,7 +11,7 @@ export interface Washroom {
   id: string;
   type: 'Male' | 'Female' | 'Unisex' | 'Disabled';
   fixtures: WashroomFixture[];
-  name: string;
+  name?: string;
 
 }
 
@@ -23,14 +23,14 @@ export interface FloorConfig {
 
 export interface LocationFormData {
   // Step 1: Basic Info
-  organizationId: string;
+  organizationCode: string;
   locationName: string;
   contactName: string;
-  contactNo: string;
-  email: string;
-  status: 'active' | 'pending';
-  emergencyContactName: string;
-  emergencyContactNumber: string;
+  status: 'ACTIVE' | 'INACTIVE' | 'PENDING';
+  contactNumber: string;
+  contactEmail: string;
+  emergencyName: string;
+  emergencyNumber: string;
   address: string;
   state: string;
   country: string;
@@ -60,4 +60,31 @@ export interface LocationContextType {
   updateFormData: (data: Partial<LocationFormData>) => void;
   isLoading: boolean;
   setIsLoading: (loading: boolean) => void;
+  locationCode: string;
+  setLocationCode: (locationCode: string) => void;
+}
+
+export interface WashroomAssetDto {
+  washroomCode: string;
+  assetTypeCode: string;
+  status: "ACTIVE" | "INACTIVE";
+}
+
+export interface WashroomDto {
+  typeCode: string;
+  locationCode: string;
+  washroomCode: string;
+  floorNo: string;
+  status: "ACTIVE" | "INACTIVE";
+  washroomAssetsDto: WashroomAssetDto[];
+}
+
+export interface BuildingInfo {
+  noOfFloors: number;
+  hasElevator: boolean;
+}
+
+export interface LocationPayload {
+  location: BuildingInfo;
+  washroomsDto: WashroomDto[];
 }

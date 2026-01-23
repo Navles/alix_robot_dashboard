@@ -12,8 +12,9 @@ export const apiService = {
 
   // POST request
   post: async <T = any>(url: string, data?: any): Promise<T> => {
-    const response = await apiClient.post<ApiResponse<T>>(url, data);
-    return response.data.data;
+    const response = await apiClient.post<any>(url, data);
+    console.log("response.data",response.data.data,response.data,response)
+    return response.data.response.body;
   },
 
   // PUT request

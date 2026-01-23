@@ -5,9 +5,10 @@ import { useLocation } from "../LocationContext";
 import { Input } from "@/components/common/Input";
 import { Plus, Trash2, ChevronDown, ChevronUp, Layers, Settings2, ArrowRight, ArrowLeft, MapPin, User, Users, Accessibility, Baby, Droplets, Zap, Bath, Waves, ShowerHead, Building2 } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { Washroom } from "../types";
+import { Washroom, LocationPayload, WashroomDto, WashroomAssetDto } from "../types";
 import { Select } from "@/components/common/Select";
 import { useRouter } from "next/navigation";
+import { locationService } from "@/lib/api/services/locationService";
 
 const FemaleIcon = ({ className }: { className?: string }) => (
   <svg
@@ -55,7 +56,7 @@ const WASHROOM_TYPE_ICONS: Record<Washroom["type"], any> = {
 };
 
 export default function BuildingDetails() {
-  const { formData, updateFormData, nextStep, prevStep, setIsLoading, isLoading } = useLocation();
+  const { formData, updateFormData, nextStep, prevStep, setIsLoading, isLoading, locationCode } = useLocation();
   const [numFloors, setNumFloors] = useState<string>(formData.floors.length.toString());
   const [expandedFloor, setExpandedFloor] = useState<string | null>(null);
   const router = useRouter();
@@ -166,8 +167,51 @@ export default function BuildingDetails() {
   const handleNext = async () => {
     setIsLoading(true);
     try {
-      await new Promise((resolve) => setTimeout(resolve, 800));
+      // Map formData to LocationPayload
+      const washroomsDto: WashroomDto[] = [];
+
+      formData.floors.forEach((floor) => {
+        floor.washrooms.forEach((washroom) => {
+          const washroomAssetsDto: WashroomAssetDto[] = [];
+
+          washroom.fixtures.forEach((fixture) => {
+            // Add entries based on count
+            const count = fixture.count || 0;
+            for (let i = 0; i < count; i++) {
+              washroomAssetsDto.push({
+                washroomCode: washroom.id,
+                assetTypeCode: fixture.type,
+                status: "ACTIVE",
+              });
+            }
+          });
+
+          washroomsDto.push({
+            typeCode: washroom.type.toUpperCase(),
+            locationCode: locationCode,
+            washroomCode: washroom.id,
+            floorNo: floor.floorNumber.toString(),
+            status: "ACTIVE",
+            washroomAssetsDto: washroomAssetsDto,
+          });
+        });
+      });
+
+      const payload: LocationPayload = {
+        location: {
+          noOfFloors: formData.floors.length,
+          hasElevator: formData.hasElevator,
+        },
+        washroomsDto: washroomsDto,
+      };
+
+      console.log("Saving Building Details Payload:", payload);
+      const response = await locationService.createBuilding(locationCode, payload);
+      console.log("Building details saved successfully:", response);
+
       nextStep();
+    } catch (error) {
+      console.error("Failed to save building details:", error);
     } finally {
       setIsLoading(false);
     }
