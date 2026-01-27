@@ -39,12 +39,12 @@ import { useSearchParams } from "next/navigation";
 import { useEffect } from "react";
 
 export function LocationProvider({ children }: { children: ReactNode }) {
+  const searchParams = useSearchParams();
+  const locationId = searchParams.get("id");
   const [currentStep, setCurrentStep] = useState<Step>(1);
   const [formData, setFormData] = useState<LocationFormData>(initialFormData);
   const [isLoading, setIsLoading] = useState(false);
-  const [locationCode, setLocationCode] = useState<string>("");
-  const searchParams = useSearchParams();
-  const locationId = searchParams.get("id");
+  const [locationCode, setLocationCode] = useState<string>(locationId || "");
 
   useEffect(() => {
     const fetchLocation = async () => {
@@ -69,6 +69,7 @@ export function LocationProvider({ children }: { children: ReactNode }) {
               hasElevator: loc.hasElevator,
               // Note: floors and files are not directly mapped in this simple conversion
             });
+            setLocationCode(loc.locationCode);
           }
         } catch (error) {
           console.error("Error fetching location:", error);
@@ -78,7 +79,13 @@ export function LocationProvider({ children }: { children: ReactNode }) {
       }
     };
 
-    fetchLocation();
+    if (locationId) {
+      fetchLocation();
+    } else {
+      setFormData(initialFormData);
+      setLocationCode("");
+      setCurrentStep(1);
+    }
   }, [locationId]);
 
   const setStep = (step: Step) => setCurrentStep(step);

@@ -19,7 +19,7 @@ export const validateBasicInfo = (formData: LocationFormData): Record<string, st
     }
 
     if (!formData.emergencyName.trim()) {
-        errors.emergencyContactName = 'Emergency contact name is required';
+        errors.emergencyName = 'Emergency contact name is required';
     } else if (!nameRegex.test(formData.emergencyName)) {
         errors.emergencyName = 'Emergency contact name cannot contain special characters';
     }
@@ -44,10 +44,10 @@ export const validateBasicInfo = (formData: LocationFormData): Record<string, st
     if (contactError) errors.contactNumber = contactError;
 
     const emergencyError = validatePhone(formData.emergencyNumber, formData.emergencyCountryCode, formData.country);
-    if (emergencyError) errors.emergencyContactNumber = emergencyError;
+    if (emergencyError) errors.emergencyNumber = emergencyError;
 
     if (!formData.contactEmail.trim()) {
-        errors.email = 'Email is required';
+        errors.contactEmail = 'Email is required';
     } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.contactEmail)) {
         errors.contactEmail = 'Invalid email format';
     }

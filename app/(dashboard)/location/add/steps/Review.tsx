@@ -26,13 +26,13 @@ export default function Review() {
     setIsLoading(true);
     try {
       const payload = {
-        organizationCode: formData.organizationId,
+        organizationCode: formData.organizationCode,
         locationName: formData.locationName,
         contactName: formData.contactName,
-        contactNumber: formData.contactNo,
-        contactEmail: formData.email,
-        emergencyName: formData.emergencyContactName,
-        emergencyNumber: formData.emergencyContactNumber,
+        contactNumber: formData.contactNumber,
+        contactEmail: formData.contactEmail,
+        emergencyName: formData.emergencyName,
+        emergencyNumber: formData.emergencyNumber,
         address: formData.address,
         noOfFloors: formData.floors.length,
         hasElevator: formData.hasElevator,
@@ -81,9 +81,9 @@ export default function Review() {
             <SummaryItem label="Status" value={formData.status} />
             <SummaryItem
               label="Contact"
-              value={`${formData.contactName} (+${formData.countryCode} ${formData.contactNo})`}
+              value={`${formData.contactName} (+${formData.countryCode} ${formData.contactNumber})`}
             />
-            <SummaryItem label="Email" value={formData.email} />
+            <SummaryItem label="Email" value={formData.contactEmail} />
             <SummaryItem
               label="Address"
               value={`${formData.address}, ${stateName}, ${countryName} - ${formData.zipCode}`}

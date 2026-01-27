@@ -7,7 +7,7 @@ import { Plus, Trash2, ChevronDown, ChevronUp, Layers, Settings2, ArrowRight, Ar
 import { cn } from "@/lib/utils";
 import { Washroom, LocationPayload, WashroomDto, WashroomAssetDto } from "../types";
 import { Select } from "@/components/common/Select";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { locationService } from "@/lib/api/services/locationService";
 
 const FemaleIcon = ({ className }: { className?: string }) => (
@@ -57,7 +57,16 @@ const WASHROOM_TYPE_ICONS: Record<Washroom["type"], any> = {
 
 export default function BuildingDetails() {
   const { formData, updateFormData, nextStep, prevStep, setIsLoading, isLoading, locationCode } = useLocation();
-  const [numFloors, setNumFloors] = useState<string>(formData.floors.length.toString());
+  const searchParams = useSearchParams();
+  const isEditMode = !!searchParams.get("id");
+  const [numFloors, setNumFloors] = useState<string>("0");
+
+  useEffect(() => {
+    if (formData.floors.length > 0 && numFloors === "0") {
+      setNumFloors(formData.floors.length.toString());
+    }
+  }, [formData.floors.length]);
+
   const [expandedFloor, setExpandedFloor] = useState<string | null>(null);
   const router = useRouter();
 
@@ -206,8 +215,13 @@ export default function BuildingDetails() {
       };
 
       console.log("Saving Building Details Payload:", payload);
-      const response = await locationService.createBuilding(locationCode, payload);
-      console.log("Building details saved successfully:", response);
+      if (isEditMode || locationCode) {
+        const response = await locationService.updateBuilding(locationCode, payload);
+        console.log("Building details updated successfully:", response);
+      } else {
+        const response = await locationService.createBuilding(locationCode, payload);
+        console.log("Building details created successfully:", response);
+      }
 
       nextStep();
     } catch (error) {

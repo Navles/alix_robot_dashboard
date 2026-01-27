@@ -121,9 +121,19 @@ export default function BasicInfo() {
       try {
         // Simulation / API Call
         console.log("Saving Basic Info:", formData);
-        const response = await locationService.createLocation(formData);
-        console.log("response", response.LocationCode);
-        setLocationCode(response.LocationCode);
+        const effectiveLocationCode = locationCode || searchParams.get("id") || "";
+
+        if (effectiveLocationCode || locationCode) {
+          await locationService.updateLocation(effectiveLocationCode, formData);
+        } else {
+          const response = await locationService.createLocation(formData);
+          if (response && response.LocationCode) {
+            console.log("Location created:", response.LocationCode);
+            setLocationCode(response.LocationCode);
+            updateFormData({ locationCode: response.LocationCode });
+          }
+        }
+
         // Mock delay
         await new Promise((resolve) => setTimeout(resolve, 800));
         nextStep();

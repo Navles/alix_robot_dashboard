@@ -56,6 +56,9 @@ export const locationService = {
     updateLocation: async (locationCode: string, data: Partial<Location>) => {
         return apiService.put<Location>(`/location/code/${locationCode}`, data);
     },
+     updateBuilding: async (locationCode: string, data: LocationPayload) => {
+        return apiService.put<Location>(`/washroom/code/${locationCode}`, data);
+    },
 
     // Delete location
     deleteLocation: async (locationCode: string) => {
