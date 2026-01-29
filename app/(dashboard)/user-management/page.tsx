@@ -168,7 +168,7 @@ export default function UserManagementPage() {
               ? "primary"
               : row.original.role === "Supervisor"
               ? "warning"
-              : "secondary"
+              : "info"
           }
         >
           {row.original.role}
@@ -180,7 +180,7 @@ export default function UserManagementPage() {
       header: "Status",
       Cell: ({ row }) => (
         <Badge
-          variant={row.original.status === "Active" ? "success" : "danger"}
+          variant={row.original.status === "Active" ? "success" : "error"}
         >
           {row.original.status}
         </Badge>
@@ -241,61 +241,71 @@ export default function UserManagementPage() {
         title={editingId ? "Edit User" : "Add New User"}
       >
         <div className="space-y-4">
-          <Input
-            label="Full Name"
-            placeholder="Enter full name"
-            value={formData.name}
-            onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-          />
-          <Input
-            label="Email"
-            type="email"
-            placeholder="Enter email address"
-            value={formData.email}
-            onChange={(e) =>
-              setFormData({ ...formData, email: e.target.value })
-            }
-          />
-          {!editingId && (
+          <div className="space-y-1">
+            <label className="text-sm font-medium text-slate-700">Full Name</label>
             <Input
-              label="Password"
-              type="password"
-              placeholder="Enter password"
-              value={formData.password}
+              placeholder="Enter full name"
+              value={formData.name}
+              onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+            />
+          </div>
+          <div className="space-y-1">
+            <label className="text-sm font-medium text-slate-700">Email</label>
+            <Input
+              type="email"
+              placeholder="Enter email address"
+              value={formData.email}
               onChange={(e) =>
-                setFormData({ ...formData, password: e.target.value })
+                setFormData({ ...formData, email: e.target.value })
               }
             />
+          </div>
+          {!editingId && (
+            <div className="space-y-1">
+              <label className="text-sm font-medium text-slate-700">Password</label>
+              <Input
+                type="password"
+                placeholder="Enter password"
+                value={formData.password}
+                onChange={(e) =>
+                  setFormData({ ...formData, password: e.target.value })
+                }
+              />
+            </div>
           )}
-          <Select
-            label="Role"
-            value={formData.role}
-            onChange={(e) =>
-              setFormData({
-                ...formData,
-                role: e.target.value as "Admin" | "Supervisor" | "Operator",
-              })
-            }
-            options={[
-              { label: "Admin", value: "Admin" },
-              { label: "Supervisor", value: "Supervisor" },
-              { label: "Operator", value: "Operator" },
-            ]}
-          />
-          <Select
-            label="Status"
-            value={formData.status}
-            onChange={(e) =>
-              setFormData({
-                ...formData,
-                status: e.target.value as "Active" | "Inactive",
-              })
-            }
-            options={[
-              { label: "Active", value: "Active" },
-              { label: "Inactive", value: "Inactive" },
-            ]}
-          />
+          <div className="space-y-1">
+            <label className="text-sm font-medium text-slate-700">Role</label>
+            <Select
+              value={formData.role}
+              onChange={(e) =>
+                setFormData({
+                  ...formData,
+                  role: e.target.value as "Admin" | "Supervisor" | "Operator",
+                })
+              }
+              options={[
+                { label: "Admin", value: "Admin" },
+                { label: "Supervisor", value: "Supervisor" },
+                { label: "Operator", value: "Operator" },
+              ]}
+            />
+          </div>
+          <div className="space-y-1">
+            <label className="text-sm font-medium text-slate-700">Status</label>
+            <Select
+              value={formData.status}
+              onChange={(e) =>
+                setFormData({
+                  ...formData,
+                  status: e.target.value as "Active" | "Inactive",
+                })
+              }
+              options={[
+                { label: "Active", value: "Active" },
+                { label: "Inactive", value: "Inactive" },
+              ]}
+            />
+          </div>
           <div className="flex gap-3 pt-4">
             <Button onClick={handleAddUser} className="flex-1">
               {editingId ? "Update User" : "Add User"}
