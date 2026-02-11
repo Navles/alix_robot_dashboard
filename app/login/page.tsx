@@ -7,6 +7,7 @@ import { Mail, Lock, Eye, EyeOff, ArrowRight } from "lucide-react";
 import { Input } from "@/components/common/Input";
 import { Button } from "@/components/common/Button";
 import Card from "@/components/common/Card";
+import { loginService } from "@/lib/api/services/loginServices";
 
 const LoginPage = () => {
   const router = useRouter();
@@ -44,19 +45,40 @@ const LoginPage = () => {
     return isValid;
   };
 
+  async function sha256(message: string) {
+    const msgBuffer = new TextEncoder().encode(message);
+    const hashBuffer = await crypto.subtle.digest("SHA-256", msgBuffer);
+    const hashArray = Array.from(new Uint8Array(hashBuffer));
+    const hashHex = hashArray
+      .map((b) => b.toString(16).padStart(2, "0"))
+      .join("");
+    return hashHex;
+  }
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (validate()) {
       setLoading(true);
       try {
+        const hashedPassword = await sha256(password);
+        let data = {
+          emailId: email,
+          password: hashedPassword,
+        };
         // Basic login simulation
         console.log("Logging in with:", email);
         // Simulate API call
         await new Promise((resolve) => setTimeout(resolve, 1500));
 
+        const response = await loginService.Login(data);
+
         // Success! Save "auth" state (for demo purposes)
-        localStorage.setItem("isLoggedIn", "true");
-        router.push("/dashboard");
+        if (response.accessToken) {
+          localStorage.setItem("isLoggedIn", "true");
+          router.push("/dashboard");
+        } else {
+          console.log("something went wrong");
+        }
       } catch (error) {
         console.error("Login Error:", error);
       } finally {

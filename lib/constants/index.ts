@@ -27,6 +27,12 @@ export const MENU_ITEMS: MenuItem[] = [
     icon: "Sparkles",
   },
   {
+    id: "schedules",
+    label: "Schedule",
+    href: "/schedules",
+    icon: "Calendar",
+  },
+  {
     id: "kpi",
     label: "KPIs & Performance",
     href: "/analytics",

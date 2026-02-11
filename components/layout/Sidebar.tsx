@@ -19,6 +19,7 @@ import {
   ChevronRight,
   LogOut,
   LucideIcon,
+  Calendar,
 } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
@@ -40,6 +41,7 @@ const iconMap: Record<string, LucideIcon> = {
   Bell,
   Wrench,
   ShieldCheck,
+  Calendar,
 };
 
 interface SidebarProps {
