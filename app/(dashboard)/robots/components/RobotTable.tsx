@@ -2,10 +2,9 @@
 
 import React from "react";
 import { Table } from "@/components/common/Table";
-import { Badge } from "@/components/common/Badge";
 import { MRT_ColumnDef } from "material-react-table";
 import { Bot, Battery, MapPin, Calendar, Eye, Settings } from "lucide-react";
-import { Robot, getBatteryColor } from "../robotUtils";
+import { Robot, getBatteryColor, getStatusConfig } from "../robotUtils";
 import { useRobot } from "../RobotContext";
 
 export function RobotTable() {
@@ -14,7 +13,7 @@ export function RobotTable() {
         setSelectedRobot,
         setIsSpecModalOpen,
         setIsAssignModalOpen,
-        setAssigningRobot
+        setAssigningRobot,
     } = useRobot();
 
     const columns: MRT_ColumnDef<Robot>[] = [
@@ -36,13 +35,14 @@ export function RobotTable() {
         {
             accessorKey: "status",
             header: "Status",
-            Cell: ({ cell }) => {
-                const status = cell.getValue<string>();
-                let variant: "primary" | "warning" | "error" | "neutral" = "neutral";
-                if (status === "online") variant = "primary";
-                else if (status === "warning") variant = "warning";
-                else if (status === "offline") variant = "error";
-                return <Badge variant={variant}>{status.toUpperCase()}</Badge>;
+            Cell: ({ row }) => {
+                const config = getStatusConfig(row.original.status);
+                return (
+                    <div className="flex items-center gap-2">
+                        <div className={`w-2.5 h-2.5 rounded-full ${config.dotColor}`} />
+                        <span className={`text-xs font-semibold ${config.color}`}>{config.label}</span>
+                    </div>
+                );
             },
         },
         {

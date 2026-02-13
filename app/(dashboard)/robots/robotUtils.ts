@@ -1,4 +1,4 @@
-export type RobotStatus = "online" | "offline" | "warning";
+export type RobotStatus = "online" | "offline" | "warning" | "charging" | "busy";
 
 export interface Robot {
     id: string;
@@ -13,6 +13,31 @@ export interface Robot {
     serialNumber: string;
     firmware: string;
     coverageArea: string;
+}
+
+export interface StatusConfig {
+    label: string;
+    color: string;
+    emoji: string;
+    badgeVariant: "primary" | "warning" | "error" | "neutral" | "info" | "success";
+    dotColor: string;
+}
+
+export function getStatusConfig(status: RobotStatus): StatusConfig {
+    const configs: Record<RobotStatus, StatusConfig> = {
+        online: { label: "Online", color: "text-emerald-600", emoji: "🟢", badgeVariant: "success", dotColor: "bg-emerald-500" },
+        offline: { label: "Offline", color: "text-rose-600", emoji: "🔴", badgeVariant: "error", dotColor: "bg-rose-500" },
+        warning: { label: "Warning", color: "text-amber-600", emoji: "🟠", badgeVariant: "warning", dotColor: "bg-amber-500" },
+        charging: { label: "Charging", color: "text-yellow-600", emoji: "🟡", badgeVariant: "warning", dotColor: "bg-yellow-400" },
+        busy: { label: "Busy", color: "text-blue-600", emoji: "🔵", badgeVariant: "info", dotColor: "bg-blue-500" },
+    };
+    return configs[status];
+}
+
+export function canScheduleJob(robot: Robot): boolean {
+    if (robot.status === "offline") return false;
+    if (robot.battery < 20) return false;
+    return true;
 }
 
 export const MOCK_ROBOTS: Robot[] = [
@@ -33,7 +58,7 @@ export const MOCK_ROBOTS: Robot[] = [
     {
         id: "R-02",
         name: "CleanBot Beta",
-        status: "online",
+        status: "busy",
         battery: 92,
         location: "Floor 2 - Office A",
         lastMaintenance: "2024-01-08",
@@ -89,9 +114,9 @@ export const MOCK_ROBOTS: Robot[] = [
     {
         id: "R-06",
         name: "CleanBot Zeta",
-        status: "online",
-        battery: 65,
-        location: "Floor 1 - Cafeteria",
+        status: "charging",
+        battery: 45,
+        location: "Floor 1 - Charging Dock",
         lastMaintenance: "2024-01-11",
         organization: "HQ Building",
         site: "Main Site",
