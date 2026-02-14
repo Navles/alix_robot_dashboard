@@ -21,6 +21,12 @@ export const MENU_ITEMS: MenuItem[] = [
     icon: "Bot",
   },
   {
+    id: "fleet-management",
+    label: "Fleet Management",
+    href: "/fleet-management",
+    icon: "Truck",
+  },
+  {
     id: "cleaning",
     label: "Cleaning Operations",
     href: "/cleaning",

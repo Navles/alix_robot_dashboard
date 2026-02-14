@@ -20,6 +20,7 @@ import {
   LogOut,
   LucideIcon,
   Calendar,
+  Truck,
 } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
@@ -42,6 +43,7 @@ const iconMap: Record<string, LucideIcon> = {
   Wrench,
   ShieldCheck,
   Calendar,
+  Truck,
 };
 
 interface SidebarProps {
