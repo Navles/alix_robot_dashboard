@@ -209,11 +209,11 @@ export default function FleetDeviceManagement() {
 
     return (
         <div className="space-y-6">
-            <div className="text-center">
+            {/* <div className="text-center">
                 <h2 className="text-2xl font-bold tracking-tight" style={{ color: "#1a5c2e" }}>
                     Fleet and Device Management
                 </h2>
-            </div>
+            </div> */}
 
             {/* Live Fleet Summary Strip */}
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4">

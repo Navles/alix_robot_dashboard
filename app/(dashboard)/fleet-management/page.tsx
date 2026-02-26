@@ -13,31 +13,17 @@ import {
 } from "lucide-react";
 import SLAPolicyFramework from "./components/SLAPolicyFramework";
 import OperationsCommandCenter from "./components/OperationsCommandCenter";
-import PlanningBoardDispatcher from "./components/PlanningBoardDispatcher";
 import RestroomDigitalTwin from "./components/RestroomDigitalTwin";
 import FleetDeviceManagement from "./components/FleetDeviceManagement";
-import AutomationOptimizationLogic from "./components/AutomationOptimizationLogic";
 import AnalyticsPerformanceReporting from "./components/AnalyticsPerformanceReporting";
 import TaskOrchestration from "./components/TaskOrchestration";
 
 const tabs = [
     {
-        id: "sla-policy",
-        label: "SLA & Policy",
-        icon: Shield,
-        component: SLAPolicyFramework,
-    },
-    {
         id: "operations",
         label: "Command Center",
         icon: MonitorDot,
         component: OperationsCommandCenter,
-    },
-    {
-        id: "planning",
-        label: "Planning Board",
-        icon: LayoutPanelLeft,
-        component: PlanningBoardDispatcher,
     },
     {
         id: "digital-twin",
@@ -52,12 +38,6 @@ const tabs = [
         component: FleetDeviceManagement,
     },
     {
-        id: "automation",
-        label: "Automation Logic",
-        icon: Cpu,
-        component: AutomationOptimizationLogic,
-    },
-    {
         id: "analytics",
         label: "Analytics",
         icon: BarChart3,
@@ -69,10 +49,16 @@ const tabs = [
         icon: GitCompareArrows,
         component: TaskOrchestration,
     },
+    {
+        id: "sla-policy",
+        label: "SLA & Policy",
+        icon: Shield,
+        component: SLAPolicyFramework,
+    },
 ];
 
 export default function FleetManagementPage() {
-    const [activeTab, setActiveTab] = useState("sla-policy");
+    const [activeTab, setActiveTab] = useState("operations");
 
     const ActiveComponent =
         tabs.find((t) => t.id === activeTab)?.component ?? SLAPolicyFramework;
@@ -118,16 +104,16 @@ export default function FleetManagementPage() {
                                 onClick={() => setActiveTab(tab.id)}
                                 className="flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-medium transition-all duration-200 whitespace-nowrap flex-shrink-0"
                                 style={{
-                                    backgroundColor: isActive ? "#1a5c2e" : "transparent",
+                                    backgroundColor: isActive ? "#2563eb" : "transparent",
                                     color: isActive ? "#ffffff" : "#6b7280",
                                     boxShadow: isActive
-                                        ? "0 2px 8px rgba(26, 92, 46, 0.25)"
+                                        ? "0 2px 8px rgba(37, 99, 235, 0.30)"
                                         : "none",
                                 }}
                                 onMouseEnter={(e) => {
                                     if (!isActive) {
-                                        e.currentTarget.style.backgroundColor = "#f3f4f6";
-                                        e.currentTarget.style.color = "#1a5c2e";
+                                        e.currentTarget.style.backgroundColor = "#eff6ff";
+                                        e.currentTarget.style.color = "#2563eb";
                                     }
                                 }}
                                 onMouseLeave={(e) => {

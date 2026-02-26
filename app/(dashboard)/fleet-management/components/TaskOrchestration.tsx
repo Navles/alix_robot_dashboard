@@ -19,92 +19,11 @@ import {
     AlertTriangle,
 } from "lucide-react";
 
+import { TaskDetail, TaskStatus } from "../types";
+import { taskDetailsData } from "../data";
+
 /* ─── TASK DETAIL DATA ─── */
-const taskDetails: Record<string, {
-    duration: string;
-    frequency: string;
-    assignee: string;
-    zone: string;
-    status: "active" | "queued" | "completed";
-    description: string;
-    equipment?: string;
-}> = {
-    "Clean sink & washbasin": {
-        duration: "8 min", frequency: "Every 2 hours", assignee: "Robot ALIX-01",
-        zone: "Zone A — Lobby", status: "active",
-        description: "Automated scrubbing and rinsing of all washbasins and sinks using water spray and UV sanitization.",
-        equipment: "Water nozzle, UV module",
-    },
-    "Toilet bowl cleaning": {
-        duration: "12 min", frequency: "Every 3 hours", assignee: "Robot ALIX-02",
-        zone: "Zone B — Floor 1", status: "queued",
-        description: "Deep clean of toilet bowls including rim, inner bowl, and surrounding area with disinfectant spray.",
-        equipment: "Brush unit, chemical dispenser",
-    },
-    "Urinals cleaning": {
-        duration: "6 min", frequency: "Every 2 hours", assignee: "Robot ALIX-01",
-        zone: "Zone A — Lobby", status: "completed",
-        description: "Surface cleaning of urinals including flush handles and dividers. Includes deodorizer spray.",
-    },
-    "Counter tops & mirror cleaning": {
-        duration: "5 min", frequency: "Hourly", assignee: "Robot ALIX-03",
-        zone: "Zone C — Floor 2", status: "active",
-        description: "Wipe-down of counter surfaces and mirror cleaning for spotless appearance.",
-    },
-    "Pick up tissue paper": {
-        duration: "3 min", frequency: "On demand", assignee: "Robot ALIX-01",
-        zone: "All zones", status: "active",
-        description: "AI-detected tissue debris on floor. Robot dispatched for pickup using vacuum attachment.",
-    },
-    "Clean spillage (small/medium)": {
-        duration: "10 min", frequency: "On demand", assignee: "Robot ALIX-02",
-        zone: "Zone B — Floor 1", status: "queued",
-        description: "Water or liquid spill cleanup. Robot deploys absorbent pad followed by floor drying.",
-        equipment: "Absorbent pad, dryer unit",
-    },
-    "Refill consumables (tissue/soap)": {
-        duration: "5 min", frequency: "As needed", assignee: "Janitor — Ravi K.",
-        zone: "All zones", status: "queued",
-        description: "Manual refilling of soap dispensers, tissue roll replacement, and sanitizer top-up.",
-    },
-    "Deep clean & detailing": {
-        duration: "45 min", frequency: "Daily", assignee: "Janitor — Priya S.",
-        zone: "Zone A — Lobby", status: "queued",
-        description: "Full deep cleaning including tile scrubbing, grout cleaning, drain inspection, and final polish.",
-        equipment: "Scrub brush, cleaning solution, gloves",
-    },
-    "Handle large waste/biohazard": {
-        duration: "20 min", frequency: "As needed", assignee: "Senior Janitor — Amit R.",
-        zone: "Special dispatch", status: "queued",
-        description: "Safe removal of biohazard waste following PPE protocols. Includes area sanitization after removal.",
-        equipment: "PPE kit, biohazard bag, sanitizer",
-    },
-    "Maintenance checks & reporting": {
-        duration: "15 min", frequency: "Twice daily", assignee: "Supervisor — John M.",
-        zone: "All zones", status: "active",
-        description: "Routine inspection of all restroom fixtures, plumbing check, and digital report submission.",
-    },
-    "Customer-facing touch-ups": {
-        duration: "10 min", frequency: "Every hour", assignee: "Janitor — Ravi K.",
-        zone: "Zone A — Lobby", status: "active",
-        description: "Quick wipe-down of visible surfaces, mirror polish, and ensuring presentable appearance for visitors.",
-    },
-    "Pre-clean + human finish (restrooms)": {
-        duration: "20 min total", frequency: "Every 4 hours", assignee: "ALIX-01 → Janitor Priya",
-        zone: "Zone A — Lobby", status: "queued",
-        description: "Robot performs initial floor and surface scrub, human janitor follows with detail finishing and quality check.",
-    },
-    "Robot scrub + human inspection": {
-        duration: "15 min total", frequency: "Twice daily", assignee: "ALIX-02 → Supervisor John",
-        zone: "Zone B — Floor 1", status: "active",
-        description: "Robot performs thorough scrub cycle. Supervisor inspects and signs off on cleaning quality.",
-    },
-    "Automated alert + human escalation": {
-        duration: "Variable", frequency: "On demand", assignee: "System → Senior Staff",
-        zone: "All zones", status: "active",
-        description: "AI sensor detects issue (spill, overflow, odor) and creates alert. If unresolved in 10 min, escalates to senior staff.",
-    },
-};
+const taskDetails: Record<string, TaskDetail> = taskDetailsData;
 
 /* ─── TASK ITEM WITH EXPANDABLE DETAIL ─── */
 function TaskItem({
@@ -359,12 +278,12 @@ export default function TaskOrchestration() {
 
     return (
         <div className="space-y-6">
-            <div className="text-center">
+            {/* <div className="text-center">
                 <h2 className="text-2xl font-bold tracking-tight" style={{ color: "#1a5c2e" }}>
                     Task Orchestration: ALIX vs. Human
                 </h2>
                 <p className="text-xs text-gray-500 mt-1">Click any task to view details, assign, or take action</p>
-            </div>
+            </div> */}
 
             {/* Controls Bar */}
             <div className="flex items-center justify-between flex-wrap gap-3 bg-white rounded-xl p-3" style={{ border: "1px solid #e5e7eb" }}>

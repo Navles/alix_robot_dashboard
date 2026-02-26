@@ -204,7 +204,7 @@ export default function SLAPolicyFramework() {
     return (
         <div className="space-y-6">
             {/* Section Header */}
-            <div className="text-center">
+            {/* <div className="text-center">
                 <h2
                     className="text-2xl font-bold tracking-tight"
                     style={{ color: "#1a5c2e" }}
@@ -214,7 +214,7 @@ export default function SLAPolicyFramework() {
                 <p className="text-xs text-gray-500 mt-1">
                     Click values to edit • Toggle switches to enable/disable features
                 </p>
-            </div>
+            </div> */}
 
             {/* Toast notification */}
             {savedMessage && (
