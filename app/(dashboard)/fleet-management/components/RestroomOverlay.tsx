@@ -28,9 +28,10 @@ interface RestroomOverlayProps {
     zones: Zone[];
     robotRoute?: { x: number; y: number }[];
     heatmapMode?: boolean;
+    onZoneClick?: (zone: Zone) => void;
 }
 
-export default function RestroomOverlay({ zones, robotRoute = [], heatmapMode = false }: RestroomOverlayProps) {
+export default function RestroomOverlay({ zones, robotRoute = [], heatmapMode = false, onZoneClick }: RestroomOverlayProps) {
     return (
         <div className="flex flex-col gap-4 h-full w-full">
             {/* Map Container */}
@@ -87,7 +88,11 @@ export default function RestroomOverlay({ zones, robotRoute = [], heatmapMode = 
                                 {/* Status Marker / Assignee Icon */}
                                 <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
                                     {zone.assignedTo && (
-                                        <div className="relative flex flex-col items-center justify-center gap-1.5 scale-110">
+                                        <div
+                                            className="relative flex flex-col items-center justify-center gap-1.5 scale-110 pointer-events-auto cursor-pointer"
+                                            onClick={(e) => { e.stopPropagation(); onZoneClick?.(zone); }}
+                                            title={`Click to view cleaning details — ${zone.assigneeId || zone.assignedTo}`}
+                                        >
                                             <div className={`absolute w-14 h-14 rounded-full animate-ping ${zone.status === 'cleaning' ? 'bg-amber-500/30' : 'bg-green-500/15'
                                                 }`} />
                                             <div className={`relative w-9 h-9 bg-white rounded-xl shadow-2xl flex items-center justify-center border-2 animate-bounce ${zone.status === 'cleaning' ? 'border-amber-400' : 'border-green-300'
@@ -107,11 +112,14 @@ export default function RestroomOverlay({ zones, robotRoute = [], heatmapMode = 
                                         </div>
                                     )}
 
-                                    {/* Cleaned Checkmark (Bottom Right if worker present, or Center) */}
+                                    {/* Cleaned Checkmark — clickable */}
                                     {zone.status === 'cleaned' && (
-                                        <div className={`absolute flex items-center justify-center transition-all duration-500 ${zone.assignedTo ? 'bottom-0 right-0' : 'inset-0'
-                                            }`}>
-                                            <div className={`bg-white rounded-full shadow-lg flex items-center justify-center border-2 border-green-200 ${zone.assignedTo ? 'w-5 h-5' : 'w-7 h-7'}`}>
+                                        <div
+                                            className={`absolute flex items-center justify-center transition-all duration-500 pointer-events-auto cursor-pointer ${zone.assignedTo ? 'bottom-0 right-0' : 'inset-0'}`}
+                                            onClick={(e) => { e.stopPropagation(); onZoneClick?.(zone); }}
+                                            title={`Click to view cleaning details — ${zone.name}`}
+                                        >
+                                            <div className={`bg-white rounded-full shadow-lg flex items-center justify-center border-2 border-green-200 hover:border-green-400 hover:shadow-xl transition-all ${zone.assignedTo ? 'w-5 h-5' : 'w-7 h-7'}`}>
                                                 <CheckCircle2 className={`${zone.assignedTo ? 'w-3 h-3' : 'w-4 h-4'} text-green-500`} />
                                             </div>
                                         </div>
