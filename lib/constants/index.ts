@@ -25,6 +25,14 @@ export const MENU_ITEMS: MenuItem[] = [
     label: "Fleet Management",
     href: "/fleet-management",
     icon: "Truck",
+    submenu: [
+      { id: "command-center", label: "Command Center", href: "/fleet-management?tab=command-center", icon: "MonitorDot" },
+      { id: "digital-twin", label: "Digital Twin", href: "/fleet-management?tab=digital-twin", icon: "Building2" },
+      { id: "fleet-device", label: "Fleet & Device", href: "/fleet-management?tab=fleet-device", icon: "Truck" },
+      { id: "analytics", label: "Analytics", href: "/fleet-management?tab=analytics", icon: "BarChart3" },
+      { id: "task-orchestration", label: "Task Orchestration", href: "/fleet-management?tab=orchestration", icon: "GitCompareArrows" },
+      { id: "sla-policy", label: "SLA & Policy", href: "/fleet-management?tab=sla-policy", icon: "ShieldCheck" },
+    ]
   },
   {
     id: "cleaning",

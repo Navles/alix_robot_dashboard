@@ -166,13 +166,12 @@ export default function OperationsCommandCenter() {
     };
 
     return (
-        <div className="space-y-5">
+        <div className="flex flex-col lg:flex-row gap-4 min-h-[850px]">
+            {/* ── LEFT COLUMN: SIDEBAR ── */}
+            <div className="w-full lg:w-[280px] flex-shrink-0 flex flex-col gap-4">
 
-            {/* ── SLA Health Tiles + Workload ── */}
-            <div className="grid grid-cols-2 lg:grid-cols-5 gap-3 items-stretch">
-
-                {/* SLA Health Tiles — compact */}
-                <div className="bg-white rounded-xl p-3 hover:shadow-md transition-all duration-300 col-span-2 lg:col-span-3 flex flex-col" style={{ border: `1px solid ${C.border}` }}>
+                {/* SLA Health Tiles — compact sidebar version */}
+                <div className="bg-white rounded-xl p-3 hover:shadow-md transition-all duration-300 flex flex-col" style={{ border: `1px solid ${C.border}` }}>
                     <div className="flex items-center justify-between mb-2">
                         <div className="flex items-center gap-1.5">
                             <div className="p-1 rounded-lg" style={{ backgroundColor: C.blueBg }}>
@@ -191,278 +190,101 @@ export default function OperationsCommandCenter() {
                             title="Robot Cleaning Capacity Calculator"
                         >
                             <Calculator className="w-4 h-4" style={{ color: C.blue }} />
-                            {/* Tooltip */}
-                            <div className="absolute -bottom-8 right-0 px-2 py-1 rounded-md text-[8px] font-bold whitespace-nowrap opacity-0 group-hover/calc:opacity-100 transition-opacity pointer-events-none z-50" style={{ backgroundColor: C.textPrimary, color: "#fff" }}>
-                                Capacity Calculator
-                            </div>
                         </button>
                     </div>
-                    <div className="grid grid-cols-3 gap-2 flex-1">
+                    <div className="grid grid-cols-3 gap-1.5 ">
                         {/* 1. Real-time SLA */}
-                        <div className="rounded-lg p-2 flex flex-col" style={{ backgroundColor: C.sectionBg, border: `1px solid ${C.border}` }}>
-                            <div className="flex items-start justify-between mb-1">
-                                <div>
-                                    <p className="text-[9px] font-medium" style={{ color: C.textMuted }}>Real-time SLA</p>
-                                    <p className="text-xl font-bold mt-1" style={{ color: C.blueDark }}>{slaPercent}%</p>
-                                </div>
-                                <div className="p-1 rounded-md" style={{ backgroundColor: C.blueBg }}>
-                                    <Timer className="w-3.5 h-3.5" style={{ color: C.blue }} />
-                                </div>
-                            </div>
-                            <p className="text-[9px] flex items-center gap-1" style={{ color: C.blue }}>
-                                <TrendingUp className="w-2.5 h-2.5" /> +2.3% from last hour
-                            </p>
+                        <div className="rounded-lg p-2 flex flex-col justify-center" style={{ backgroundColor: C.sectionBg, border: `1px solid ${C.border}` }}>
+                            <p className="text-[8px] font-medium" style={{ color: C.textMuted }}>SLA</p>
+                            <p className="text-base font-bold" style={{ color: C.blueDark }}>{slaPercent}%</p>
+                            <p className="text-[7px] mt-0.5" style={{ color: C.blue }}>+2.3%</p>
                         </div>
 
-                        {/* 2. Restrooms within SLA */}
-                        <div className="rounded-lg p-2 flex flex-col" style={{ backgroundColor: C.sectionBg, border: `1px solid ${C.border}` }}>
-                            <div className="flex items-start justify-between mb-1">
-                                <div>
-                                    <p className="text-[9px] font-medium" style={{ color: C.textMuted }}>Within SLA</p>
-                                    <p className="text-xl font-bold mt-1" style={{ color: C.blue }}>{slaPercent}%</p>
-                                </div>
-                                <div className="p-1 rounded-md" style={{ backgroundColor: C.blueBg }}>
-                                    <CheckCircle2 className="w-3.5 h-3.5" style={{ color: C.blue }} />
-                                </div>
-                            </div>
-                            <div className="w-full h-1 rounded-full overflow-hidden" style={{ backgroundColor: "#e5e7eb" }}>
-                                <div className="h-full rounded-full transition-all duration-700" style={{ width: `${slaPercent}%`, backgroundColor: C.blue }} />
-                            </div>
-                            <p className="text-[8px] mt-1" style={{ color: C.textLight }}>Target: 100%</p>
+                        {/* 2. Within SLA */}
+                        <div className="rounded-lg p-2 flex flex-col justify-center" style={{ backgroundColor: C.sectionBg, border: `1px solid ${C.border}` }}>
+                            <p className="text-[8px] font-medium" style={{ color: C.textMuted }}>Within</p>
+                            <p className="text-base font-bold" style={{ color: C.blue }}>{slaPercent}%</p>
+                            <p className="text-[7px] mt-0.5" style={{ color: C.textLight }}>Target: 100%</p>
                         </div>
 
                         {/* 3. Breach alerts */}
-                        <div className="rounded-lg p-2 flex flex-col" style={{ backgroundColor: C.sectionBg, border: `1px solid ${C.border}` }}>
-                            <div className="flex items-start justify-between mb-1">
-                                <div>
-                                    <p className="text-[9px] font-medium" style={{ color: C.textMuted }}>Breach alerts</p>
-                                    <p className="text-xl font-bold mt-1" style={{ color: C.blue }}>
-                                        {breachAlerts.length > 0 ? breachAlerts.length : 5}
-                                    </p>
-                                </div>
-                                <div className="p-1 rounded-md" style={{ backgroundColor: C.blueBg }}>
-                                    <AlertTriangle className="w-3.5 h-3.5" style={{ color: C.blue }} />
-                                </div>
-                            </div>
-                            <p className="text-[9px]" style={{ color: C.textMuted }}>
-                                {activeAlerts.filter((a) => a.severity === "error").length} critical
-                            </p>
+                        <div className="rounded-lg p-2 flex flex-col justify-center" style={{ backgroundColor: C.sectionBg, border: `1px solid ${C.border}` }}>
+                            <p className="text-[8px] font-medium" style={{ color: C.textMuted }}>Breach</p>
+                            <p className="text-base font-bold" style={{ color: C.red }}>{breachAlerts.length > 0 ? breachAlerts.length : 4}</p>
+                            <p className="text-[7px] mt-0.5" style={{ color: C.textMuted }}>{activeAlerts.filter((a) => a.severity === "error").length} critical</p>
                         </div>
                     </div>
                 </div>
-                {/* Workload Balance — simplified */}
+
+                {/* Workload Balance — sidebar version */}
                 <div
-                    className="bg-white rounded-xl p-3 hover:shadow-md transition-all duration-300 cursor-pointer group col-span-2 flex flex-col"
+                    className="bg-white rounded-xl p-3 hover:shadow-md transition-all duration-300 cursor-pointer group flex flex-col"
                     style={{ border: `1px solid ${C.border}` }}
                     onClick={() => setShowWorkforce(true)}
                 >
-                    <div className="flex items-center gap-1.5 mb-2">
-                        <div className="p-1 rounded-lg" style={{ backgroundColor: C.blueBg }}>
-                            <Activity className="w-4 h-4" style={{ color: C.blue }} />
-                        </div>
+                    <div className="flex items-center gap-1.5 mb-2.5">
+                        <Activity className="w-3.5 h-3.5" style={{ color: C.blue }} />
                         <div>
                             <h3 className="text-xs font-bold" style={{ color: C.textPrimary }}>Workload Balance</h3>
                             <p className="text-[8px]" style={{ color: C.textLight }}>Click to view active workers</p>
                         </div>
                     </div>
-                    <div className="space-y-2 flex-1 flex flex-col justify-center">
+                    <div className="space-y-3">
                         {/* Robots */}
                         <div className="flex items-center gap-2">
-                            <div className="w-6 h-6 rounded-md flex items-center justify-center flex-shrink-0" style={{ backgroundColor: C.blueBg }}>
-                                <Bot className="w-3.5 h-3.5" style={{ color: C.blue }} />
+                            <div className="w-5 h-5 rounded flex items-center justify-center flex-shrink-0" style={{ backgroundColor: C.blueBg }}>
+                                <Bot className="w-3 h-3" style={{ color: C.blue }} />
                             </div>
                             <div className="flex-1 min-w-0">
-                                <div className="flex items-center justify-between mb-0.5">
-                                    <span className="text-[10px] font-medium" style={{ color: C.textBody }}>Robots</span>
-                                    <span className="text-[10px] font-bold" style={{ color: C.blue }}>{robotStats.completed}/{robotStats.completed + robotStats.remaining}</span>
+                                <div className="flex items-center justify-between mb-1">
+                                    <span className="text-[9px] font-medium" style={{ color: C.textBody }}>Robots</span>
+                                    <span className="text-[9px] font-bold" style={{ color: C.blue }}>43/59</span>
                                 </div>
-                                <div className="w-full h-1.5 rounded-full overflow-hidden" style={{ backgroundColor: C.sectionBg }}>
-                                    <div className="h-full rounded-full transition-all duration-500" style={{ width: `${(robotStats.completed / (robotStats.completed + robotStats.remaining)) * 100}%`, backgroundColor: C.blue }} />
-                                </div>
-                                <div className="flex justify-between mt-0.5">
-                                    <span className="text-[8px]" style={{ color: C.textLight }}>Scheduled: 800m</span>
-                                    <span className="text-[8px]" style={{ color: C.textLight }}>Available: 640m</span>
+                                <div className="w-full h-1 rounded-full overflow-hidden" style={{ backgroundColor: C.sectionBg }}>
+                                    <div className="h-full rounded-full transition-all duration-500" style={{ width: `73%`, backgroundColor: C.blue }} />
                                 </div>
                             </div>
                         </div>
                         {/* Staff */}
                         <div className="flex items-center gap-2">
-                            <div className="w-6 h-6 rounded-md flex items-center justify-center flex-shrink-0" style={{ backgroundColor: C.greenBg }}>
-                                <Users className="w-3.5 h-3.5" style={{ color: C.humanGreen }} />
+                            <div className="w-5 h-5 rounded flex items-center justify-center flex-shrink-0" style={{ backgroundColor: C.greenBg }}>
+                                <Users className="w-3 h-3" style={{ color: C.humanGreen }} />
                             </div>
                             <div className="flex-1 min-w-0">
-                                <div className="flex items-center justify-between mb-0.5">
-                                    <span className="text-[10px] font-medium" style={{ color: C.textBody }}>Staff</span>
-                                    <span className="text-[10px] font-bold" style={{ color: C.blue }}>{staffStats.completed}/{staffStats.completed + staffStats.remaining}</span>
+                                <div className="flex items-center justify-between mb-1">
+                                    <span className="text-[9px] font-medium" style={{ color: C.textBody }}>Staff</span>
+                                    <span className="text-[9px] font-bold" style={{ color: C.humanGreen }}>29/48</span>
                                 </div>
-                                <div className="w-full h-1.5 rounded-full overflow-hidden" style={{ backgroundColor: C.sectionBg }}>
-                                    <div className="h-full rounded-full transition-all duration-500" style={{ width: `${(staffStats.completed / (staffStats.completed + staffStats.remaining)) * 100}%`, backgroundColor: C.humanGreen }} />
-                                </div>
-                                <div className="flex justify-between mt-0.5">
-                                    <span className="text-[8px]" style={{ color: C.textLight }}>Available: 480m</span>
-                                    <span className="text-[8px]" style={{ color: C.textLight }}>Scheduled: 600m</span>
+                                <div className="w-full h-1 rounded-full overflow-hidden" style={{ backgroundColor: C.sectionBg }}>
+                                    <div className="h-full rounded-full transition-all duration-500" style={{ width: `60%`, backgroundColor: C.humanGreen }} />
                                 </div>
                             </div>
                         </div>
                     </div>
                 </div>
-            </div>
 
-            {/* ── MAIN CONTENT: MAP + SIDEBAR ── */}
-            <div className="flex gap-5">
-
-                {/* LEFT: Live Facility Map */}
-                <div className="flex-1 bg-white rounded-xl p-5" style={{ border: `1px solid ${C.border}` }}>
-
-                    {/* Panel header */}
+                {/* Active Alerts Feed — expanded in sidebar */}
+                <div className="bg-white rounded-xl p-4 flex-1 flex flex-col min-h-0" style={{ border: `1px solid ${C.border}` }}>
                     <div className="flex items-center justify-between mb-3">
-                        <div className="flex items-center gap-2">
-                            <div className="p-1.5 rounded-lg" style={{ backgroundColor: C.blueBg }}>
-                                <Map className="w-4 h-4" style={{ color: C.blue }} />
-                            </div>
-                            <div>
-                                <h3 className="text-sm font-bold" style={{ color: C.textPrimary }}>Live Facility Map</h3>
-                                <p className="text-[9px]" style={{ color: C.textLight }}>Digital twin · real-time zone view</p>
-                            </div>
-                        </div>
-                        <div className="flex items-center gap-1">
-                            <span className="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse" />
-                            <span className="text-[9px] font-bold uppercase tracking-wider" style={{ color: C.green }}>Live</span>
-                        </div>
+                        <h3 className="text-xs font-bold flex items-center gap-1.5" style={{ color: C.textPrimary }}>
+                            <Bell className="w-3.5 h-3.5" style={{ color: C.textMuted }} />
+                            Active Alerts Feed
+                        </h3>
+                        {(activeAlerts.length + failureAlerts.length) > 0 && (
+                            <span className="text-[9px] font-bold px-1.5 py-0.5 rounded-full" style={{ color: C.red, backgroundColor: C.redBg, border: `1px solid #fecaca` }}>
+                                {activeAlerts.length + failureAlerts.length}
+                            </span>
+                        )}
                     </div>
 
-                    {/* ── LIVE MODE ── */}
-                    <>
-                        {/* Restroom Carousel */}
-                        <div className="relative overflow-hidden rounded-xl flex flex-col gap-4 p-4" style={{ minHeight: "710px", border: `1px solid ${C.border}`, backgroundColor: "#fafafa" }}>
-                            {(() => {
-                                const zone = restroomZones[currentRestroomIndex];
-                                const currentZones = restroomLiveZones.filter(z => zone.type === "Special" ? true : z.type === zone.type);
-                                const cleanedCount = currentZones.filter(z => z.status === "cleaned").length;
-                                const activeCount = currentZones.filter(z => z.status === "cleaning").length;
-                                const staffCount = currentZones.filter(z => z.assignedTo === "human").length + currentZones.filter(z => z.assignedTo === "robot").length;
-
-                                return (
-                                    <div className="space-y-4">
-                                        {/* Unit header */}
-                                        <div className="flex justify-between items-center">
-                                            <div>
-                                                <div className="flex items-center gap-2 mb-1.5">
-                                                    <span className="px-2 py-0.5 rounded-full text-[8px] font-bold uppercase tracking-widest" style={{ backgroundColor: C.sectionBg, color: C.textMuted, border: `1px solid ${C.border}` }}>
-                                                        Floor {zone.floor}
-                                                    </span>
-                                                    <span className={`px-2 py-0.5 rounded-full text-[8px] font-bold uppercase tracking-widest text-white ${zone.type === "Male" ? "bg-blue-600" : zone.type === "Female" ? "bg-pink-600" : "bg-indigo-600"}`}>
-                                                        {zone.type} UNIT
-                                                    </span>
-                                                </div>
-                                                <h3 className="text-lg font-bold tracking-tight" style={{ color: C.textPrimary }}>{zone.name}</h3>
-                                            </div>
-                                            <div className="flex items-center gap-2">
-                                                <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl" style={{ backgroundColor: C.sectionBg, border: `1px solid ${C.border}` }}>
-                                                    <div>
-                                                        <p className="text-[8px] font-bold uppercase tracking-widest" style={{ color: C.textLight }}>Air Quality</p>
-                                                        <p className="text-base font-bold" style={{ color: C.textPrimary }}>{zone.airQuality}%</p>
-                                                    </div>
-                                                    <div className="p-1.5 rounded-lg" style={{ backgroundColor: "#eff6ff" }}>
-                                                        <Wind className="w-4 h-4 text-blue-500" />
-                                                    </div>
-                                                </div>
-                                                <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl" style={{ backgroundColor: C.sectionBg, border: `1px solid ${C.border}` }}>
-                                                    <div>
-                                                        <p className="text-[8px] font-bold uppercase tracking-widest" style={{ color: C.textLight }}>Cleaned</p>
-                                                        <p className="text-base font-bold" style={{ color: C.textPrimary }}>{cleanedCount}/{currentZones.length}</p>
-                                                    </div>
-                                                    <div className="p-1.5 rounded-lg" style={{ backgroundColor: "#eff6ff" }}>
-                                                        <CheckCircle2 className="w-4 h-4 text-blue-500" />
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-
-
-                                        {/* Legend pill */}
-                                        <div className="flex flex-wrap items-center justify-center gap-5 py-2 px-4 rounded-full" style={{ backgroundColor: C.sectionBg, border: `1px solid ${C.border}` }}>
-                                            <div className="flex items-center gap-1.5">
-                                                <div className="w-2.5 h-2.5 rounded-full bg-green-500" />
-                                                <span className="text-[8px] font-bold uppercase tracking-widest" style={{ color: C.textMuted }}>Cleaned</span>
-                                            </div>
-                                            <div className="flex items-center gap-1.5">
-                                                <div className="w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse" />
-                                                <span className="text-[8px] font-bold uppercase tracking-widest" style={{ color: C.textMuted }}>In Progress</span>
-                                            </div>
-                                            <div className="w-px h-4" style={{ backgroundColor: C.border }} />
-                                            <div className="flex items-center gap-1.5">
-                                                <Bot className="w-3.5 h-3.5" style={{ color: C.blue }} />
-                                                <span className="text-[8px] font-bold uppercase tracking-widest" style={{ color: C.textBody }}>B-02 Cleaning</span>
-                                            </div>
-                                            <div className="flex items-center gap-1.5">
-                                                <Users className="w-3.5 h-3.5" style={{ color: C.humanGreen }} />
-                                                <span className="text-[8px] font-bold uppercase tracking-widest" style={{ color: C.textBody }}>S-01 Cleaning</span>
-                                            </div>
-                                        </div>
-                                    </div>
-                                );
-                            })()}
-
-                            {/* Map slide area */}
-                            <div className="relative flex-1 rounded-xl overflow-hidden" style={{ border: `1px solid ${C.border}`, minHeight: "400px" }}>
-                                <div className="absolute inset-0 flex transition-transform duration-1000" style={{ transform: `translateX(-${currentRestroomIndex * 100}%)` }}>
-                                    {restroomZones.map((zone) => (
-                                        <div key={zone.id} className="min-w-full h-full">
-                                            <RestroomOverlay
-                                                zones={restroomLiveZones.filter(z => zone.type === "Special" ? true : z.type === zone.type)}
-                                                robotRoute={restroomRobotRoute}
-                                                onZoneClick={handleMapZoneClick}
-                                            />
-                                        </div>
-                                    ))}
-                                </div>
-                                {/* Nav arrows */}
-                                <div className="absolute inset-x-0 top-1/2 -translate-y-1/2 flex justify-between px-3 pointer-events-none z-40">
-                                    <button onClick={(e) => { e.stopPropagation(); prevRestroom(); }} className="w-9 h-9 rounded-full bg-white border shadow-md flex items-center justify-center pointer-events-auto hover:bg-gray-50 transition-colors" style={{ borderColor: C.border }}>
-                                        <ChevronLeft className="w-5 h-5" style={{ color: C.textBody }} />
-                                    </button>
-                                    <button onClick={(e) => { e.stopPropagation(); nextRestroom(); }} className="w-9 h-9 rounded-full bg-white border shadow-md flex items-center justify-center pointer-events-auto hover:bg-gray-50 transition-colors" style={{ borderColor: C.border }}>
-                                        <ChevronRight className="w-5 h-5" style={{ color: C.textBody }} />
-                                    </button>
-                                </div>
-                            </div>
-
-                            {/* Dot indicators */}
-                            <div className="flex justify-center gap-2">
-                                {restroomZones.map((_, i) => (
-                                    <button key={i} onClick={(e) => { e.stopPropagation(); setCurrentRestroomIndex(i); }} className={`h-1.5 rounded-full transition-all duration-500 ${i === currentRestroomIndex ? "w-8" : "w-2.5 hover:opacity-70"}`} style={{ backgroundColor: i === currentRestroomIndex ? C.blue : "#d1d5db" }} />
-                                ))}
-                            </div>
-                        </div>
-                    </>
-                </div>
-
-                {/* RIGHT: Sidebar */}
-                <div className="w-[280px] flex-shrink-0 space-y-4">
-
-
-                    {/* Active Alerts Feed */}
-                    <div className="bg-white rounded-xl p-4" style={{ border: `1px solid ${C.border}` }}>
-                        <div className="flex items-center justify-between mb-3">
-                            <h3 className="text-sm font-bold flex items-center gap-1.5" style={{ color: C.textPrimary }}>
-                                <Bell className="w-3.5 h-3.5" style={{ color: C.textMuted }} />
-                                Active Alerts Feed
-                            </h3>
-                            {(activeAlerts.length + failureAlerts.length) > 0 && (
-                                <span className="text-[9px] font-bold px-1.5 py-0.5 rounded-full" style={{ color: C.red, backgroundColor: C.redBg, border: `1px solid #fecaca` }}>
-                                    {activeAlerts.length + failureAlerts.length}
-                                </span>
-                            )}
-                        </div>
-
+                    <div className="flex-1 overflow-y-auto pr-1 space-y-4 min-h-0" style={{ scrollbarWidth: "thin", scrollbarColor: `${C.border} transparent` }}>
                         {/* ── Robot Failure Alerts ── */}
-                        <div className="mb-2">
-                            <div className="flex items-center gap-1.5 mb-1.5">
+                        <div>
+                            <div className="flex items-center gap-1.5 mb-2">
                                 <div className="w-1.5 h-1.5 rounded-full animate-pulse" style={{ backgroundColor: C.red }} />
                                 <span className="text-[9px] font-bold uppercase tracking-widest" style={{ color: C.red }}>Robot Failure Alerts ({failureAlerts.length})</span>
                             </div>
-                            <div className="space-y-1.5 pr-1" style={{ maxHeight: "300px", overflowY: "auto", scrollbarWidth: "thin", scrollbarColor: `${C.border} transparent` }}>
+                            <div className="space-y-1.5">
                                 {failureAlerts.map((fa, idx) => {
                                     const sevColor = fa.severity === "critical" ? C.red : fa.severity === "warning" ? C.orange : C.blue;
                                     return (
@@ -484,32 +306,6 @@ export default function OperationsCommandCenter() {
                                                     {fa.failureReason.replace("_", " ").replace(/\b\w/g, l => l.toUpperCase())} · {fa.jobLocation}
                                                 </p>
                                             </div>
-                                            <span className="text-[8px] font-bold" style={{ color: sevColor }}>→</span>
-                                        </div>
-                                    );
-                                })}
-                            </div>
-                        </div>
-
-                        {/* ── System Alerts ── */}
-                        <div className="mb-2">
-                            <div className="flex items-center gap-2 my-1.5">
-                                <div className="flex-1 h-px" style={{ backgroundColor: C.border }} />
-                                <span className="text-[8px] font-bold uppercase tracking-widest" style={{ color: C.textLight }}>System Alerts</span>
-                                <div className="flex-1 h-px" style={{ backgroundColor: C.border }} />
-                            </div>
-                            <div className="space-y-1.5 pr-1" style={{ maxHeight: "200px", overflowY: "auto", scrollbarWidth: "thin", scrollbarColor: `${C.border} transparent` }}>
-                                {alertFeedItems.map((item) => {
-                                    const Icon = item.icon;
-                                    return (
-                                        <div key={item.id} className="flex items-start gap-2 px-2.5 py-2 rounded-lg" style={{ border: `1px solid ${item.color}25`, backgroundColor: `${item.color}08` }}>
-                                            <div className="p-1 rounded-md flex-shrink-0 mt-0.5" style={{ backgroundColor: `${item.color}18` }}>
-                                                <Icon className="w-3 h-3" style={{ color: item.color }} />
-                                            </div>
-                                            <div className="min-w-0">
-                                                <p className="text-[10px] font-bold" style={{ color: item.color }}>{item.type}</p>
-                                                <p className="text-[9px] mt-0.5" style={{ color: C.textMuted }}>{item.detail}</p>
-                                            </div>
                                         </div>
                                     );
                                 })}
@@ -518,12 +314,12 @@ export default function OperationsCommandCenter() {
 
                         {/* ── Live Alerts ── */}
                         <div>
-                            <div className="flex items-center gap-2 my-1.5">
+                            <div className="flex items-center gap-2 mb-2">
                                 <div className="flex-1 h-px" style={{ backgroundColor: C.border }} />
                                 <span className="text-[8px] font-bold uppercase tracking-widest" style={{ color: C.textLight }}>Live Alerts</span>
                                 <div className="flex-1 h-px" style={{ backgroundColor: C.border }} />
                             </div>
-                            <div className="space-y-1.5 pr-1" style={{ maxHeight: "340px", overflowY: "auto", scrollbarWidth: "thin", scrollbarColor: `${C.border} transparent` }}>
+                            <div className="space-y-1.5">
                                 {alerts.map((alert) => {
                                     const color = severityColor[alert.severity] || C.textMuted;
                                     return (
@@ -554,8 +350,125 @@ export default function OperationsCommandCenter() {
                             </div>
                         </div>
                     </div>
+                </div>
+            </div>
 
+            {/* ── RIGHT COLUMN: MAIN AREA ── */}
+            <div className="flex-1 flex flex-col gap-4">
 
+                {/* Live Facility Map — takes full height */}
+                <div className="flex-1 bg-white rounded-xl p-4 flex flex-col overflow-hidden" style={{ border: `1px solid ${C.border}` }}>
+
+                    {/* Panel header */}
+                    <div className="flex items-center justify-between mb-3">
+                        <div className="flex items-center gap-2">
+                            <div className="p-1.5 rounded-lg" style={{ backgroundColor: C.blueBg }}>
+                                <Map className="w-3.5 h-3.5" style={{ color: C.blue }} />
+                            </div>
+                            <div>
+                                <h3 className="text-xs font-bold" style={{ color: C.textPrimary }}>Live Facility Map</h3>
+                                <p className="text-[8px]" style={{ color: C.textLight }}>Digital twin · real-time zone view</p>
+                            </div>
+                        </div>
+                        {/* RIGHT SIDE: Unit details + LIVE badge */}
+                        <div className="flex items-center gap-2">
+                            {(() => {
+                                const zone = restroomZones[currentRestroomIndex];
+                                return (
+                                    <>
+                                        <span className={`px-2 py-0.5 rounded-full text-[8px] font-bold uppercase tracking-widest text-white ${zone.type === "Male" ? "bg-blue-600" : zone.type === "Female" ? "bg-pink-600" : "bg-indigo-600"}`}>
+                                            {zone.name}
+                                        </span>
+                                        {/* <span className="px-2 py-0.5 rounded-full text-[8px] font-bold uppercase tracking-widest" style={{ backgroundColor: C.sectionBg, color: C.textMuted, border: `1px solid ${C.border}` }}>
+                                            Floor {zone.floor}
+                                        </span>
+                                        <span className={`px-2 py-0.5 rounded-full text-[8px] font-bold uppercase tracking-widest text-white ${zone.type === "Male" ? "bg-blue-600" : zone.type === "Female" ? "bg-pink-600" : "bg-indigo-600"}`}>
+                                            {zone.type} Unit
+                                        </span>
+                                        
+                                        <span className="text-[10px] font-bold" style={{ color: C.textPrimary }}>{zone.name}</span> */}
+                                        <div className="w-px h-4 bg-gray-200" />
+                                    </>
+                                );
+                            })()}
+                            <div className="flex items-center gap-1">
+                                <span className="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse" />
+                                <span className="text-[8px] font-bold uppercase tracking-wider" style={{ color: C.green }}>Live</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    {/* ── LIVE MODE ── */}
+                    <div className="relative overflow-hidden rounded-xl flex flex-col gap-4 p-4 flex-1" style={{ border: `1px solid ${C.border}`, backgroundColor: "#fafafa" }}>
+                        {(() => {
+                            const zone = restroomZones[currentRestroomIndex];
+                            const currentZones = restroomLiveZones.filter(z => zone.type === "Special" ? true : z.type === zone.type);
+                            const cleanedCount = currentZones.filter(z => z.status === "cleaned").length;
+
+                            return (
+                                <div className="space-y-2">
+                                    {/* Legend pill */}
+                                    <div className="flex items-center justify-center gap-4 py-1.5 px-4 rounded-full bg-white border" style={{ borderColor: C.border }}>
+                                        <div className="flex items-center gap-1.5">
+                                            <div className="w-2 h-2 rounded-full bg-green-500" />
+                                            <span className="text-[8px] font-bold uppercase tracking-widest" style={{ color: C.textMuted }}>Cleaned</span>
+                                        </div>
+                                        <div className="flex items-center gap-1.5">
+                                            <div className="w-2 h-2 rounded-full bg-amber-400 animate-pulse" />
+                                            <span className="text-[8px] font-bold uppercase tracking-widest" style={{ color: C.textMuted }}>In Progress</span>
+                                        </div>
+                                        <div className="w-px h-3 bg-gray-200" />
+                                        <div className="flex items-center gap-1.5">
+                                            <Bot className="w-3 h-3" style={{ color: C.blue }} />
+                                            <span className="text-[8px] font-bold uppercase tracking-widest" style={{ color: C.textBody }}>B-02</span>
+                                        </div>
+                                        <div className="flex items-center gap-1.5">
+                                            <Users className="w-3 h-3" style={{ color: C.humanGreen }} />
+                                            <span className="text-[8px] font-bold uppercase tracking-widest" style={{ color: C.textBody }}>S-01</span>
+                                        </div>
+                                        {/* Cleaned count moved here */}
+                                        <div className="w-px h-3 bg-gray-200" />
+                                        <div className="flex items-center gap-1.5">
+                                            <span className="text-[8px] font-bold uppercase tracking-widest" style={{ color: C.textBody }}>Cleaned</span>
+                                            <CheckCircle2 className="w-3 h-3 text-blue-500" />
+                                            <span className="text-[8px] font-bold" style={{ color: C.textPrimary }}>{cleanedCount}/{currentZones.length}</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            );
+                        })()}
+
+                        {/* Map slide area */}
+                        <div className="relative flex-1 rounded-xl overflow-hidden bg-white border" style={{ borderColor: C.border }}>
+                            <div className="absolute inset-0 flex transition-transform duration-1000" style={{ transform: `translateX(-${currentRestroomIndex * 100}%)` }}>
+                                {restroomZones.map((zone) => (
+                                    <div key={zone.id} className="min-w-full h-full">
+                                        <RestroomOverlay
+                                            zones={restroomLiveZones.filter(z => zone.type === "Special" ? true : z.type === zone.type)}
+                                            robotRoute={restroomRobotRoute}
+                                            onZoneClick={handleMapZoneClick}
+                                        />
+                                    </div>
+                                ))}
+                            </div>
+                            {/* Nav arrows */}
+                            <div className="absolute inset-x-0 top-1/2 -translate-y-1/2 flex justify-between px-2 pointer-events-none z-40">
+                                <button onClick={(e) => { e.stopPropagation(); prevRestroom(); }} className="w-8 h-8 rounded-full bg-white border shadow-sm flex items-center justify-center pointer-events-auto hover:bg-gray-50 transition-colors" style={{ borderColor: C.border }}>
+                                    <ChevronLeft className="w-4 h-4" style={{ color: C.textBody }} />
+                                </button>
+                                <button onClick={(e) => { e.stopPropagation(); nextRestroom(); }} className="w-8 h-8 rounded-full bg-white border shadow-sm flex items-center justify-center pointer-events-auto hover:bg-gray-50 transition-colors" style={{ borderColor: C.border }}>
+                                    <ChevronRight className="w-4 h-4" style={{ color: C.textBody }} />
+                                </button>
+                            </div>
+                        </div>
+
+                        {/* Dot indicators */}
+                        <div className="flex justify-center gap-1.5">
+                            {restroomZones.map((_, i) => (
+                                <button key={i} onClick={(e) => { e.stopPropagation(); setCurrentRestroomIndex(i); }} className={`h-1 rounded-full transition-all duration-500 ${i === currentRestroomIndex ? "w-6" : "w-1.5 hover:opacity-70"}`} style={{ backgroundColor: i === currentRestroomIndex ? C.blue : "#d1d5db" }} />
+                            ))}
+                        </div>
+                    </div>
                 </div>
             </div>
 
@@ -598,7 +511,6 @@ export default function OperationsCommandCenter() {
                 </div>
             )}
 
-            {/* ── Workforce Modal ── */}
             {showWorkforce && (
                 <div
                     className="fixed inset-0 z-50 flex items-center justify-center p-6"
@@ -788,7 +700,8 @@ export default function OperationsCommandCenter() {
                         }
                     `}</style>
                 </div>
-            )}
+            )
+            }
 
             {/* ── Cleaning Detail Modal ── */}
             <CleaningDetailModal
@@ -803,6 +716,6 @@ export default function OperationsCommandCenter() {
                 onClose={() => { setShowAlertModal(false); setSelectedAlert(null); }}
                 data={selectedAlert}
             />
-        </div>
+        </div >
     );
 }

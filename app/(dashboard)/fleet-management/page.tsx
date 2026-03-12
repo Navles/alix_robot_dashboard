@@ -1,13 +1,13 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
+import { useSearchParams, useRouter } from "next/navigation";
+import { cn } from "@/lib/utils";
 import {
     Shield,
     MonitorDot,
-    LayoutPanelLeft,
     Building,
     Truck,
-    Cpu,
     BarChart3,
     GitCompareArrows,
 } from "lucide-react";
@@ -20,7 +20,7 @@ import TaskOrchestration from "./components/TaskOrchestration";
 
 const tabs = [
     {
-        id: "operations",
+        id: "command-center",
         label: "Command Center",
         icon: MonitorDot,
         component: OperationsCommandCenter,
@@ -58,82 +58,46 @@ const tabs = [
 ];
 
 export default function FleetManagementPage() {
-    const [activeTab, setActiveTab] = useState("operations");
+    const searchParams = useSearchParams();
+    const router = useRouter();
+    const activeTab = searchParams.get("tab") || "command-center";
 
     const ActiveComponent =
-        tabs.find((t) => t.id === activeTab)?.component ?? SLAPolicyFramework;
+        tabs.find((t) => t.id === activeTab)?.component ?? OperationsCommandCenter;
+
+    const currentTabLabel = tabs.find(t => t.id === activeTab)?.label || "Command Center";
+    const currentTabIcon = tabs.find(t => t.id === activeTab)?.icon;
+    const Icon = currentTabIcon;
+
+    const handleTabChange = (tabId: string) => {
+        router.push(`/fleet-management?tab=${tabId}`);
+    };
 
     return (
-        <div className="w-full min-h-screen bg-gray-50 p-6">
-            <div className="max-w-7xl mx-auto space-y-6">
+        <div className="w-full min-h-screen p-2">
+            <div className="max-w-7xl mx-auto space-y-3">
                 {/* Page Header */}
-                <div className="flex items-center justify-between flex-wrap gap-4">
-                    <div>
-                        <h1 className="text-2xl font-bold text-gray-900">
-                            Fleet Management
-                        </h1>
-                        <p className="text-sm text-gray-600 mt-1">
-                            Manage your robot fleet, workforce, SLA policies, and operational
-                            planning
-                        </p>
+                <div className="flex items-center justify-between flex-wrap gap-4 ">
+                    <div className="flex items-center gap-4">
+                        <div className="p-3 rounded-2xl bg-blue-500/5 border border-blue-500/10 backdrop-blur-xl">
+                            {Icon && <Icon className="w-6 h-6 text-blue-600" />}
+                        </div>
+                        <div>
+                            <h1 className="text-2xl font-bold tracking-tight text-gray-900">
+                                {currentTabLabel}
+                            </h1>
+                            <p className="text-sm text-gray-500">
+                                Fleet Management
+                            </p>
+                        </div>
                     </div>
-                    {/* Live status indicator */}
-                    <div className="flex items-center gap-2 bg-white px-4 py-2 rounded-lg border border-gray-200">
-                        <div className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
-                        <span className="text-xs font-medium text-gray-600">
-                            System Online
-                        </span>
-                        <span className="text-xs text-gray-400">•</span>
-                        <span className="text-xs text-gray-500">
-                            Last sync: just now
-                        </span>
-                    </div>
-                </div>
-
-                {/* Tab Navigation */}
-                <div
-                    className="bg-white rounded-xl p-1.5 flex gap-1 overflow-x-auto"
-                    style={{ border: "1px solid #e5e7eb" }}
-                >
-                    {tabs.map((tab) => {
-                        const Icon = tab.icon;
-                        const isActive = activeTab === tab.id;
-                        return (
-                            <button
-                                key={tab.id}
-                                onClick={() => setActiveTab(tab.id)}
-                                className="flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-medium transition-all duration-200 whitespace-nowrap flex-shrink-0"
-                                style={{
-                                    backgroundColor: isActive ? "#2563eb" : "transparent",
-                                    color: isActive ? "#ffffff" : "#6b7280",
-                                    boxShadow: isActive
-                                        ? "0 2px 8px rgba(37, 99, 235, 0.30)"
-                                        : "none",
-                                }}
-                                onMouseEnter={(e) => {
-                                    if (!isActive) {
-                                        e.currentTarget.style.backgroundColor = "#eff6ff";
-                                        e.currentTarget.style.color = "#2563eb";
-                                    }
-                                }}
-                                onMouseLeave={(e) => {
-                                    if (!isActive) {
-                                        e.currentTarget.style.backgroundColor = "transparent";
-                                        e.currentTarget.style.color = "#6b7280";
-                                    }
-                                }}
-                            >
-                                <Icon className="w-4 h-4" />
-                                {tab.label}
-                            </button>
-                        );
-                    })}
                 </div>
 
                 {/* Tab Content */}
                 <div
                     key={activeTab}
-                    style={{ animation: "fadeIn 0.3s ease" }}
+                    className="mt-2"
+                    style={{ animation: "fadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1)" }}
                 >
                     <ActiveComponent />
                 </div>
