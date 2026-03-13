@@ -130,8 +130,8 @@ export default function AnalyticsDashboard() {
 
     return (
         <div style={{
-            background: "linear-gradient(160deg, #f8faff 0%, #f0f4ff 50%, #f8faff 100%)",
-            minHeight: "100vh", padding: "18px 24px", fontFamily: "'Outfit', sans-serif",
+            // background: "linear-gradient(160deg, #f8faff 0%, #f0f4ff 50%, #f8faff 100%)",
+            minHeight: "100vh", padding: "8px 5px", fontFamily: "'Outfit', sans-serif",
             color: "#0f172a", display: "flex", flexDirection: "column", gap: 16, overflow: "hidden", boxSizing: "border-box"
         }}>
             <style>{`
@@ -154,33 +154,11 @@ export default function AnalyticsDashboard() {
       `}</style>
 
             {/* ── Awesome Header ── */}
-            <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 4 }}>
-                <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
-                    <div style={{ 
-                        width: 52, height: 52, borderRadius: 16, 
-                        background: "linear-gradient(135deg,#2563eb,#3b82f6)", 
-                        display: "flex", alignItems: "center", justifyContent: "center",
-                        boxShadow: "0 8px 16px rgba(37,99,235,0.2)"
-                    }}>
-                        <BarChart2 size={24} color="white" />
-                    </div>
-                    <div>
-                        <div style={{ fontSize: 28, fontWeight: 900, letterSpacing: "-1px", color: "#0f172a", lineHeight: 1 }}>Performance Analytics</div>
-                        <div style={{ display: "flex", alignItems: "center", gap: 8, marginTop: 4 }}>
-                            <div style={{ fontSize: 13, color: "#64748b", fontWeight: 500 }}>Operational Insights Dashboard</div>
-                            <div style={{ width: 4, height: 4, borderRadius: "50%", background: "#cbd5e1" }} />
-                            <div style={{ display: "flex", alignItems: "center", gap: 5 }}>
-                                <div className="live-dot" style={{ width: 7, height: 7, borderRadius: "50%", background: "#16a34a" }} />
-                                <span style={{ fontSize: 11, fontWeight: 700, color: "#16a34a", textTransform: "uppercase", letterSpacing: 0.5 }}>Real-time</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div style={{ display: "flex", gap: 12, alignItems: "center" }}>
+            <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 2 }}>
+                <div style={{ display: "flex", alignItems: "center", gap: 5 }}>
                     <div style={{ position: "relative" }}>
                         <button onClick={() => setShowMenu(!showMenu)} style={{
-                            display: "flex", alignItems: "center", gap: 10, padding: "10px 18px",
+                            display: "flex", alignItems: "center", gap: 10, padding: "10px 10px",
                             background: "white", border: "1.5px solid #e2e8f0", borderRadius: 12,
                             cursor: "pointer", color: "#1e293b", fontSize: 13, fontWeight: 600, fontFamily: "inherit",
                             boxShadow: "0 2px 4px rgba(0,0,0,0.02)"
@@ -199,6 +177,11 @@ export default function AnalyticsDashboard() {
                             </div>
                         )}
                     </div>
+
+                </div>
+
+                <div style={{ display: "flex", gap: 12, alignItems: "center" }}>
+
                     <button className="btn-primary" style={{ padding: "11px 22px" }}>
                         <Download size={16} /> Export Report
                     </button>
@@ -210,9 +193,9 @@ export default function AnalyticsDashboard() {
                 {kpis.map((k, i) => {
                     const Icon = k.icon;
                     return (
-                        <div key={i} className="card fu" style={{ 
-                            padding: "12px 14px", animationDelay: `${i * 0.05}s`, 
-                            display: "flex", justifyContent: "space-between", alignItems: "center" 
+                        <div key={i} className="card fu" style={{
+                            padding: "12px 14px", animationDelay: `${i * 0.05}s`,
+                            display: "flex", justifyContent: "space-between", alignItems: "center"
                         }}>
                             <div style={{ display: "flex", gap: 10, alignItems: "center" }}>
                                 <div style={{ width: 36, height: 36, borderRadius: 12, background: k.bg, display: "flex", alignItems: "center", justifyContent: "center" }}>
@@ -271,7 +254,7 @@ export default function AnalyticsDashboard() {
                         <div className="card" style={{ padding: "20px", display: "flex", flexDirection: "column", position: "relative", overflow: "hidden" }}>
                             {/* Decorative background intensity */}
                             <div style={{ position: "absolute", top: 0, right: 0, width: "100%", height: "4px", background: "linear-gradient(90deg, #2563eb 0%, #60a5fa 100%)" }} />
-                            
+
                             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 20 }}>
                                 <div>
                                     <div style={{ fontSize: 11, fontWeight: 700, textTransform: "uppercase", letterSpacing: 1, color: "#64748b", marginBottom: 6 }}>Hourly Frequency Trend</div>
@@ -287,7 +270,7 @@ export default function AnalyticsDashboard() {
                                     <span style={{ fontSize: 12, fontWeight: 800, color: "#16a34a" }}>High Load</span>
                                 </div>
                             </div>
-                            
+
                             <div style={{ flex: 1, display: "flex", alignItems: "flex-end", padding: "0 10px", background: "linear-gradient(180deg, rgba(248,250,252,0) 0%, rgba(248,250,252,1) 100%)", borderRadius: "0 0 12px 12px" }}>
                                 <BarChartViz data={chartData.bar} />
                             </div>
@@ -296,8 +279,8 @@ export default function AnalyticsDashboard() {
                         <div className="card" style={{ padding: "20px", display: "flex", flexDirection: "column" }}>
                             <div style={{ fontSize: 11, fontWeight: 700, textTransform: "uppercase", letterSpacing: 1, color: "#64748b", marginBottom: 20 }}>Metric Distribution</div>
                             <div style={{ display: "flex", alignItems: "center", gap: 24, flex: 1 }}>
-                                <div style={{ 
-                                    display: "flex", gap: 14, padding: "12px", background: "#f8faff", 
+                                <div style={{
+                                    display: "flex", gap: 14, padding: "12px", background: "#f8faff",
                                     borderRadius: "100px", border: "1px solid #e2e8f0", boxShadow: "inset 0 2px 4px rgba(0,0,0,0.02)"
                                 }}>
                                     <DonutRing value={chartData.d1} label="ACTV" color="#2563eb" size={68} />
@@ -318,9 +301,9 @@ export default function AnalyticsDashboard() {
                                                 </div>
                                             </div>
                                             <div style={{ height: 6, background: "#f1f5f9", borderRadius: 4, overflow: "hidden" }}>
-                                                <div style={{ 
-                                                    height: "100%", width: `${row.prog}%`, background: `linear-gradient(90deg, ${row.color}dd, ${row.color})`, 
-                                                    borderRadius: 4, transition: "width 1.5s cubic-bezier(0.1, 0.9, 0.2, 1)" 
+                                                <div style={{
+                                                    height: "100%", width: `${row.prog}%`, background: `linear-gradient(90deg, ${row.color}dd, ${row.color})`,
+                                                    borderRadius: 4, transition: "width 1.5s cubic-bezier(0.1, 0.9, 0.2, 1)"
                                                 }} />
                                             </div>
                                         </div>

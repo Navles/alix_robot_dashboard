@@ -75,18 +75,18 @@ export default function FleetManagementPage() {
 
     return (
         <div className="w-full min-h-screen p-2">
-            <div className="max-w-7xl mx-auto space-y-3">
+            <div className="max-w-7xl mx-auto space-y-2">
                 {/* Page Header */}
                 <div className="flex items-center justify-between flex-wrap gap-4 ">
                     <div className="flex items-center gap-4">
-                        <div className="p-3 rounded-2xl bg-blue-500/5 border border-blue-500/10 backdrop-blur-xl">
+                        <div className="p-2 rounded-2xl bg-blue-500/5 border border-blue-500/10 backdrop-blur-xl">
                             {Icon && <Icon className="w-6 h-6 text-blue-600" />}
                         </div>
                         <div>
-                            <h1 className="text-2xl font-bold tracking-tight text-gray-900">
+                            <h1 className="text-xl font-bold tracking-tight text-gray-900">
                                 {currentTabLabel}
                             </h1>
-                            <p className="text-sm text-gray-500">
+                            <p className="text-xs text-gray-500">
                                 Fleet Management
                             </p>
                         </div>
